@@ -55,13 +55,13 @@
 
 - number: "05"
   label: Artificial Intelligence
-  title: Getting Real Business Value from AI
-  summary: "Move beyond AI hype to measurable business outcomes. We help organizations adopt Microsoft Azure AI and modern agentic workflows securely, pragmatically, and integrated with your existing cloud platform and data."
+  title: Practical AI for Everyday Efficiency
+  summary: "Move beyond AI hype to practical efficiency gains. We help organizations adopt Microsoft Azure AI and modern agentic workflows securely, integrated with your existing cloud platform and data."
   highlights:
-    - Practical AI use-case discovery focused on measurable ROI
+    - Identifying high-impact AI workflows that save time and reduce manual toil
     - Secure Azure AI & Microsoft Foundry foundations with enterprise governance
     - Integrating AI into developer, platform engineering, and internal business workflows
   tags:
     - Azure AI
-    - AI Strategy
+    - Efficiency
     - Governance & Security

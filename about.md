@@ -47,9 +47,9 @@ This can also be extended with licensing and cost optimization agreements for yo
 
 ### Artificial Intelligence
 
-Getting real value out of AI requires more than turning on a tool — it takes clear use cases, clean data access, and proper security governance. We help organizations bridge the gap between AI potential and day-to-day business value:
+Getting real efficiency out of AI requires more than turning on a tool — it takes practical workflows, clean data access, and proper security governance. We help organizations put AI to work in daily operations:
 
-- **Use-Case Discovery & ROI** — Identifying where AI genuinely saves time, improves quality, or accelerates delivery.
+- **Workflow Efficiency** — Identifying where AI genuinely saves time, cuts manual toil, and speeds up delivery.
 - **Secure Azure AI Foundations** — Deploying Microsoft Azure AI services within your existing landing zone, identity, and software-defined networking guardrails.
 - **Workflow & Developer Enablement** — Helping engineering and operations teams adopt AI safely in daily work without compromising security or compliance.
 
