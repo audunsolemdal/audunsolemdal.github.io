@@ -1,6 +1,6 @@
 ---
 layout: cv
-title: Our people
+title: Our People
 permalink: /external-cv
 ---
 

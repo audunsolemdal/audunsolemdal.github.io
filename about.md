@@ -1,53 +1,98 @@
 ---
 layout: main
-title: About
+title: Services & About
+eyebrow: Capabilities
+subtitle: Microsoft Azure specialists based in Trondheim, Norway since 2021 — available on-site or remotely for public and private sector organizations.
 permalink: /about/
+full_bleed: true
 ---
+<section class="section">
+  <div class="container">
+    <div class="editorial-split" style="margin-bottom: 3.5rem;">
+      <div>
+        <p class="eyebrow">About Solom</p>
+        <h2 class="section-heading">Pragmatic cloud consulting grounded in real operations.</h2>
+      </div>
+      <div class="prose">
+        <p>
+          We are a small company specializing in Microsoft cloud solutions. Based in Trondheim, Norway since 2021, we are available for projects on-site in Trondheim or remotely.
+        </p>
+        <p>
+          We are a Microsoft Partner and have been working with Microsoft Azure since 2018. Our experience spans consulting for both small and large clients across the public and private sectors.
+        </p>
+      </div>
+    </div>
 
-We are a small company specializing in Microsoft cloud solutions. Based in Trondheim, Norway since 2021, we are available for projects on-site in Trondheim or remotely. We are also a Microsoft partner and have been working with Microsoft Azure since 2018. Our experience includes consulting for small and large clients in both public and private sectors.
+    <div class="card-grid-2">
+      <article class="service-card">
+        <span class="badge badge-amber">01 &middot; Foundation</span>
+        <h3>Platform</h3>
+        <p>
+          Need a cloud platform implemented — preferably last year? You are not alone. We set up cloud environments from scratch and help existing Azure customers optimize their platforms to match business needs.
+        </p>
+        <p>
+          All environments are managed using standardized Infrastructure as Code (IaC). That lets us spin up new environments quickly and reliably while keeping the code as your IP, giving you full control over secure, scalable infrastructure.
+        </p>
+        <ul class="service-list">
+          <li>High-level design based on Microsoft's Cloud Adoption Framework (CAF)</li>
+          <li>Secure and scalable implementation in Infrastructure as Code (IaC)</li>
+          <li>CI/CD pipelines to manage your infrastructure</li>
+          <li>Documentation and training to operate your platform securely and efficiently</li>
+        </ul>
+      </article>
 
-## Our services
+      <article class="service-card">
+        <span class="badge badge-amber">02 &middot; Advisory &amp; Delivery</span>
+        <h3>Cloud Services Consulting</h3>
+        <p>
+          High-quality technical guidance and hands-on implementation across the modern Microsoft Azure and cloud-native stack:
+        </p>
+        <ul class="service-list">
+          <li><strong>Microsoft Azure:</strong> Working with Azure since 2018 across a broad range of platform and workload services</li>
+          <li><strong>Enterprise Version Control at Scale:</strong> GitHub, Azure DevOps, and GitLab</li>
+          <li><strong>Kubernetes &amp; Cloud Native:</strong> Container-based solutions and AKS platform engineering</li>
+          <li><strong>CI/CD at Scale:</strong> Establishing, standardizing, and optimizing delivery pipelines</li>
+          <li><strong>Azure &amp; Identity Security:</strong> Microsoft Entra, IaC security, Private Networking, RBAC, Azure Policy, PIM, and Conditional Access</li>
+        </ul>
+      </article>
 
-###  Platform
+      <article class="service-card">
+        <span class="badge">03 &middot; Enablement</span>
+        <h3>Training</h3>
+        <p>
+          Interactive workshops, technical talks, and tailored presentations on Microsoft Azure, platform engineering, cloud security, and DevOps topics of your choice.
+        </p>
+        <div style="margin-top: auto; padding-top: 0.75rem;">
+          <a href="{{ '/talks/' | relative_url }}" class="btn btn-secondary btn-sm">See past talks &rarr;</a>
+        </div>
+      </article>
 
-Need a cloud platform implemented, preferably last year? You are not alone.
+      <article class="service-card">
+        <span class="badge">04 &middot; Operations &amp; Licensing</span>
+        <h3>Cloud Service Provider (CSP)</h3>
+        <p>
+          If you prefer not to carry day-to-day operational responsibility for your cloud platform, we provide managed services for your Azure environment so your team can focus on its core business.
+        </p>
+        <p>
+          This can also be extended with licensing and cost optimization agreements for your cloud environment.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
 
-We have experience in both setting up cloud environments from scratch, and can help you get started with your cloud journey. If you are an existing Azure client, we can help you optimize your existing cloud environment according to your business needs.
-Our clients are all managed by standardized infrastructure as code. This means that we can quickly and efficiently set up new environments. The code will be your IP, and you will have full control over your platform's high-quality, secure and scalable IaC code.
-
-Among the things we can provide for your platform are:
-- High level design for your platform platform based on Microsoft's best practices (Cloud Adoption Framework)
-- Secure and scaleable implementation in Infrastructure as code (IaC)
-- CI/CD pipelines to manage your infrastructure
-- Documentation and training how to operate your platform in an efficient and secure manner.
-
-###  Cloud services Consulting
-
-We can provide you with high quality guidance and quick implementation in the following areas: 
-
-  - Microsoft Azure
-    - We have worked with Azure since 2018, and have experience with a large portion of the services offered. Contact us if you have questions regarding specific services.
-  - Managing version control for your enterprise at scale
-    - Github
-    - Azure DevOps
-    - Gitlab
-  - Kubernetes, Cloud Native & container based solutinos
-  - Establishing and optimizing CI/CD at scale
-  - Azure security and identity security at scale 
-    - Microsoft Entra
-    - IaC
-    -  Private networking
-    -  RBAC
-    -  Azure policy 
-    -  PIM
-    -  Conditional access
-
-###  Training
-
-Workshops, talks or presentations on various topics of your choice
-
-###  Cloud service provider
-
-If you do not wish to have operational responsibility of your cloud platform, we can provide you with managed services for your cloud environment. We can take care of your cloud environment, so you can focus on your core business.
-
-This can also be extended to licensing and cost optimalization agreement for your cloud environment.
+<section class="section section-tinted">
+  <div class="container">
+    <div class="contact-panel">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2 class="section-heading">Want to discuss how we can help your team?</h2>
+        <p>Explore the organizations we have supported or reach out directly to start a conversation.</p>
+      </div>
+      <div class="hero-actions" style="justify-content: flex-end;">
+        <a href="{{ '/clients/' | relative_url }}" class="btn btn-secondary">View our clients</a>
+        <a href="mailto:post@solom.no" class="btn btn-primary" style="background: #d97706;">Email post@solom.no</a>
+      </div>
+    </div>
+  </div>
+</section>

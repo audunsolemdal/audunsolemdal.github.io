@@ -1,44 +1,65 @@
 ---
 layout: main
+hide_header: true
+full_bleed: true
 ---
-<article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="post-article" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-hero">
+    <div class="container container-narrow">
+      <a href="{{ '/blog/' | relative_url }}" class="back-link">&larr; Back to all articles</a>
+      <div class="post-meta-row">
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        {% assign words = content | strip_html | number_of_words %}
+        {% assign read_time = words | divided_by: 200 | plus: 1 %}
+        <span aria-hidden="true">&middot;</span>
+        <span>{{ read_time }} min read</span>
+        {% if page.categories and page.categories.size > 0 %}
+        <span aria-hidden="true">&middot;</span>
+        {% for category in page.categories %}
+        {% assign cat_slug = category | slugify %}
+        <a class="meta-pill" href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ category }}</a>
+        {% endfor %}
+        {% endif %}
+      </div>
+      <h1 class="post-headline" itemprop="headline">{{ page.title }}</h1>
+    </div>
+  </header>
 
+  <div class="post-body-wrap">
+    <div class="container container-narrow">
+      <div class="prose" itemprop="articleBody">
+        {{ content }}
+      </div>
 
-  <div class="post-content" itemprop="articleBody">
-    {{ content }}
+      {% if page.tags and page.tags.size > 0 %}
+      <div class="post-taxonomies">
+        <span class="tax-label">Tagged</span>
+        <div class="tag-list">
+          {% for tag in page.tags %}
+          {% assign tag_slug = tag | slugify %}
+          <a class="tag-chip" href="{{ '/tags/#' | append: tag_slug | relative_url }}">#{{ tag }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="post-author-card">
+        <div>
+          <p class="eyebrow">Written by</p>
+          <h2 class="author-name">Audun Solemdal</h2>
+          <p class="author-bio">Founder &amp; Cloud Platform Engineering Consultant at Solom AS in Trondheim, Norway.</p>
+        </div>
+        <div class="author-actions">
+          <a href="{{ '/external-cv' | relative_url }}" class="btn btn-secondary btn-sm">View CV</a>
+          <a href="{{ '/#contact' | relative_url }}" class="btn btn-primary btn-sm">Get in touch</a>
+        </div>
+      </div>
+
+      {% if page.comments_id %}
+      <div class="post-comments-wrap">
+        {% include comments.html issue_id=page.comments_id %}
+      </div>
+      {% endif %}
+    </div>
   </div>
-
 </article>
-<hr class="tight">
-
-<div class="post-categories">
-  {% if post %}
-    {% assign categories = post.categories %}
-    {% assign tags = post.tags %}
-  {% else %}
-    {% assign categories = page.categories %}
-    {% assign tags = page.tags %}
-  {% endif %}
-
-  <i class="fas fa-folder-open"></i>
-  {% for category in categories %}
-  <a href="{{site.baseurl}}/categories/#{{category|slugize}}">{{category}}</a>
-  {% unless forloop.last %}&nbsp;{% endunless %}
-  {% endfor %}
-  
-  <br>
-
-<i class="fas fa-tags"></i> 
-  {% for tag in tags %}
-  <a href="{{site.baseurl}}/tags/#{{tag|slugize}}">{{tag}}</a>
-  {% unless forloop.last %}&nbsp;{% endunless %}
-  {% endfor %}
-
-  <br>
-  {% if page.comments_id %}
-  {% include comments.html issue_id=page.comments_id %}
-{% endif %}
-
-</div>
-
-<hr class="tight">

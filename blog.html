@@ -1,64 +1,62 @@
 ---
 layout: main
 permalink: /blog/
-title: Blog posts
+title: Blog
+eyebrow: Technical Notes
+subtitle: Articles on Microsoft Azure, DevOps, Kubernetes, Windows productivity, and cloud-native engineering.
+full_bleed: true
 ---
+<section class="section">
+  <div class="container container-narrow">
+    <div class="search-box">
+      <label for="search-input" class="skip-link">Search blog posts</label>
+      <input type="search" id="search-input" class="search-input" placeholder="Search articles by title, category, or tag..." autocomplete="off" />
+      <ul id="results-container" class="search-results"></ul>
+    </div>
 
-
-<div class="home">
-
-<p> Scroll through our posts or try the search function.</p>
-
-<!-- HTML elements for search -->
-<input type="text" id="search-input" placeholder="Search blog posts..">
-<ul id="results-container"></ul>
-
-<!-- or without installing anything -->
-<script src="https://unpkg.com/simple-jekyll-search/dest/simple-jekyll-search.min.js"></script>
-
-
-  <h2 class="page-heading">Posts</h2>
-
-  <ul class="post-list">
-    {% for post in site.posts %}
-      <li>
-        <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
-        {% assign categories = post.categories %}
-           in
-        {% for category in categories %}
-        <a href="{{site.baseurl}}/categories/#{{category|slugize}}"> {{category}}</a>
-        {% unless forloop.last %}&nbsp;{% endunless %}
-        {% endfor %}
+    <ul class="post-list">
+      {% for post in site.posts %}
+      <li class="post-card">
+        <div class="post-meta-row">
+          <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+          {% if post.categories and post.categories.size > 0 %}
+          <span aria-hidden="true">&middot;</span>
+          {% for category in post.categories %}
+          {% assign cat_slug = category | slugify %}
+          <a class="meta-pill" href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ category }}</a>
+          {% endfor %}
+          {% endif %}
+        </div>
 
         <h2>
-          <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
         </h2>
+
         {% if post.excerpt %}
-            {{ post.excerpt }}
-                    <a href="{{ post.url | prepend: site.baseurl }}">Read more..</a>
-                    <br>
-                    <br>
+        <div class="post-excerpt">
+          {{ post.excerpt }}
+        </div>
         {% endif %}
 
-
-      {% if post %}
-        {% assign tags = post.tags %}
-      {% else %}
-        {% assign tags = page.tags %}
-      {% endif %}
-    
-    <i class="fas fa-tags"></i> 
-      {% for tag in tags %}
-      <a href="{{site.baseurl}}/tags/#{{tag|slugize}}">{{tag}}</a>
-      {% unless forloop.last %}&nbsp;{% endunless %}
-      {% endfor %}
-
-
-        <hr class="untight">
+        <div class="post-card-footer">
+          <div class="tag-list">
+            {% for tag in post.tags %}
+            {% assign tag_slug = tag | slugify %}
+            <a class="tag-chip" href="{{ '/tags/#' | append: tag_slug | relative_url }}">#{{ tag }}</a>
+            {% endfor %}
+          </div>
+          <a href="{{ post.url | relative_url }}" class="btn btn-ghost btn-sm">Read article &rarr;</a>
+        </div>
       </li>
-    {% endfor %}
-  </ul>
+      {% endfor %}
+    </ul>
 
-  <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | prepend: site.baseurl }}">via RSS</a></p>
-
-</div>
+    <div style="margin-top: 2.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div class="tag-list">
+        <a href="{{ '/categories/' | relative_url }}" class="btn btn-secondary btn-sm">Browse by category</a>
+        <a href="{{ '/tags/' | relative_url }}" class="btn btn-secondary btn-sm">Browse by tag</a>
+      </div>
+      <a href="{{ '/feed.xml' | relative_url }}" class="btn btn-ghost btn-sm">Subscribe via RSS</a>
+    </div>
+  </div>
+</section>

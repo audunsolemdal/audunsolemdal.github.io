@@ -1,31 +1,90 @@
 ---
 layout: main
+full_bleed: true
+eyebrow: Leadership &amp; Experience
+subtitle: Solom is founded and led by Audun Solemdal — delivering hands-on Azure architecture, Kubernetes platform engineering, and cloud security expertise.
 ---
-
-<style>
-    .ui-resizable-helper { border: 1px dotted gray; }
-    .resizable{display:block; width:1100px; height:2500px; padding:10px; border:2px solid gray; overflow:hidden; position:relative;}
-    iframe{ width:100%; height:100%;
-    }
-    </style>
-    
-    <link href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/start/jquery-ui.css" rel="stylesheet"/>
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.4/jquery.min.js"></script>
-    <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/jquery-ui.min.js"></script>
-    <script>
-    document.addEventListener('DataPageReady', function (event) {
-    $( ".content" ).resizable({
-    animate: true, animateEasing: 'swing', animateDuration: 500
-    });
-    });
-    </script>
-
-<section id="two">
-    <p>Load the CV in a new window
-        <a href="/online-cv"> here </a> if you are having issues.</p>
-
-    <div class="resizable">
-        <iframe scrolling="no" src="https://cv.solom.no"></iframe>
+<section class="section">
+  <div class="container">
+    <div class="founder-card">
+      <div class="founder-main">
+        <div class="founder-badges">
+          <span class="badge badge-amber">Founder &amp; Principal Consultant</span>
+          <span class="badge">Microsoft Partner</span>
+          <span class="badge">Trondheim &amp; Remote</span>
+        </div>
+        <h2 class="founder-name">Audun Solemdal</h2>
+        <p class="founder-lead">
+          Cloud platform engineering consultant specializing in Microsoft Azure, Kubernetes (AKS), Infrastructure as Code, DevOps, and enterprise identity &amp; cloud security.
+        </p>
+        <div class="founder-note">
+          {{ content }}
+        </div>
+        <div class="founder-actions">
+          <a href="https://cv.solom.no" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open full CV &#8599;</a>
+          <a href="/online-cv#projects" class="btn btn-secondary">View project history</a>
+          <a href="https://www.linkedin.com/in/audun-solemdal/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+          <a href="mailto:audun@solom.no" class="btn btn-ghost">audun@solom.no</a>
+        </div>
       </div>
-      
+
+      <aside class="founder-credentials" aria-label="Certifications and Background">
+        <h3 class="credentials-title">Microsoft Certifications</h3>
+        <ul class="cert-list">
+          <li>Azure Solutions Architect Expert</li>
+          <li>Azure DevOps Engineer Expert</li>
+          <li>Azure Security Engineer Associate</li>
+          <li>Azure Developer Associate</li>
+          <li>Azure Administrator Associate</li>
+        </ul>
+        <div class="credentials-meta">
+          <div>
+            <span class="meta-k">Education</span>
+            <span class="meta-v">BSc in IT Operations, NTNU</span>
+          </div>
+          <div>
+            <span class="meta-k">Languages</span>
+            <span class="meta-v">Norwegian (Native), English (Fluent)</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted cv-section">
+  <div class="container">
+    <div class="cv-toolbar">
+      <div>
+        <p class="eyebrow">Curriculum Vitae</p>
+        <h2 class="section-heading-sm">Interactive CV</h2>
+      </div>
+      <div class="cv-toolbar-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="cv-height-toggle" data-expanded="false">Expand full height</button>
+        <a href="/online-cv" class="btn btn-ghost btn-sm">Open /online-cv</a>
+        <a href="https://cv.solom.no" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open in new tab &#8599;</a>
+      </div>
+    </div>
+
+    <div class="cv-frame-shell" id="cv-frame-shell">
+      <div class="cv-frame-chrome" aria-hidden="true">
+        <span class="chrome-dot"></span>
+        <span class="chrome-dot"></span>
+        <span class="chrome-dot"></span>
+        <span class="chrome-url">https://cv.solom.no</span>
+      </div>
+      <div class="cv-iframe-wrap">
+        <iframe
+          src="https://cv.solom.no"
+          title="Audun Solemdal — Curriculum Vitae"
+          class="cv-iframe"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
+    <p class="cv-fallback-note">
+      Prefer a standalone view or PDF download? <a href="https://cv.solom.no" target="_blank" rel="noopener noreferrer">Open cv.solom.no directly</a> or visit <a href="/online-cv">/online-cv</a>.
+    </p>
+  </div>
 </section>
