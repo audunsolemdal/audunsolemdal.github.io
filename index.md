@@ -1,7 +1,7 @@
 ---
 layout: home
 title: Solom — Microsoft Azure & Cloud Platform Consulting
-description: Cloud consulting firm in Trondheim, Norway specializing in Microsoft Azure, Infrastructure as Code, Kubernetes, and cloud security.
+description: Cloud consulting firm in Trondheim, Norway, specializing in Microsoft Azure, Infrastructure as Code, Kubernetes, platform engineering, and cloud security.
 hero_eyebrow: "Trondheim, Norway · Microsoft Partner"
 hero_title_before: "Microsoft Azure platforms built for "
 hero_title_italic: "clarity"

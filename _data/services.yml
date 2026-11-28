@@ -17,7 +17,7 @@
   title: Azure & Identity Security at Scale
   summary: "Hardened enterprise cloud security built for high-trust public and private sector workloads."
   highlights:
-    - Microsoft Entra, PIM & Conditional Access
+    - Microsoft Entra ID, PIM & Conditional Access
     - Software-Defined Networking (SDN)
     - Least-privilege RBAC
     - Azure Policy & compliant IaC guardrails
@@ -29,9 +29,9 @@
 - number: "03"
   label: Cloud Native & Platform Engineering
   title: Kubernetes, Containers & Enterprise Git
-  summary: "Hands-on architecture and implementation for Kubernetes (AKS), container workloads, and enterprise version control & CI/CD across GitHub, Azure DevOps, and GitLab."
+  summary: "Hands-on architecture and implementation for Kubernetes (AKS), container workloads, and enterprise version control and CI/CD across GitHub, Azure DevOps, and GitLab."
   highlights:
-    - Azure Kubernetes Service (AKS) & Cloud Native platforms
+    - Azure Kubernetes Service (AKS) & cloud-native platforms
     - Enterprise GitHub, Azure DevOps & GitLab governance
     - Automated CI/CD pipelines at scale
   tags:
@@ -45,7 +45,7 @@
   title: Training, Workshops & Managed CSP
   summary: "Tailored workshops and presentations to upskill your engineering teams — plus managed Azure operations, licensing, and cost optimization as a Cloud Service Provider."
   highlights:
-    - Custom Azure, security & Platform Engineering workshops
+    - Custom Azure, security & platform engineering workshops
     - Managed cloud platform operations
     - Licensing & cost optimization agreements
   tags:

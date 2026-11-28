@@ -4,4 +4,4 @@ title: Our People
 permalink: /external-cv
 ---
 
-Solom is run by Audun Solemdal for the moment. We are looking to expand our team when the time is right.
+Solom is currently run by Audun Solemdal, with plans to expand the team when the time is right.

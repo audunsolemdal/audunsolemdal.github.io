@@ -1,7 +1,7 @@
 ---
 layout: talks
 title: Talks & Presentations
-eyebrow: SPEAKING
+eyebrow: Speaking
 subtitle: Recorded conference presentations and slide decks on Microsoft Azure security and cloud risk reduction.
 permalink: /talks/
 ---
