@@ -1,0 +1,30 @@
+---
+layout: main
+full_bleed: true
+---
+<section class="section">
+  <div class="container">
+    <div class="section-header" style="margin-bottom: 1.5rem;">
+      <div class="prose" style="max-width: 62ch;">
+        {{ content }}
+      </div>
+      <a href="{{ site.data.profile.cv_projects_path }}" class="btn btn-primary btn-sm">View project details &#8599;</a>
+    </div>
+
+    <div class="client-grid">
+      {% for client in site.data.clients %}
+      <article class="client-card">
+        <a class="client-logo-box" href="{{ client.url }}" target="_blank" rel="noopener noreferrer">
+          <img src="{{ client.logo | relative_url }}" alt="{{ client.name }}" />
+        </a>
+        <div class="client-card-head">
+          <h3>{{ client.name }}</h3>
+          <span class="badge {% if client.status contains 'Active' %}badge-amber{% endif %}">{{ client.status }}</span>
+        </div>
+        <p class="client-period">{{ client.period }}</p>
+        <p class="client-desc">{{ client.description }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
