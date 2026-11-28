@@ -2,7 +2,7 @@
 layout: main
 full_bleed: true
 eyebrow: Leadership & Experience
-subtitle: Solom was founded and is led by Audun Solemdal — delivering hands-on Azure architecture, Kubernetes platform engineering, and cloud security expertise.
+subtitle: Solom is founded and led by Audun Solemdal — delivering hands-on Cloud Native architecture, Kubernetes platform engineering, practical AI, and cloud security expertise.
 ---
 {% assign p = site.data.profile %}
 <section class="section">
@@ -11,7 +11,6 @@ subtitle: Solom was founded and is led by Audun Solemdal — delivering hands-on
       <div class="founder-main">
         <div class="founder-badges">
           <span class="badge badge-amber">{{ p.role }}</span>
-          <span class="badge">{{ p.partner_status }}</span>
           <span class="badge">{{ p.location }}</span>
         </div>
         <h2 class="founder-name">{{ p.name }}</h2>
@@ -49,39 +48,52 @@ subtitle: Solom was founded and is led by Audun Solemdal — delivering hands-on
   </div>
 </section>
 
-<section class="section section-tinted cv-section">
+<section class="section section-tinted">
   <div class="container">
-    <div class="cv-toolbar">
+    <div class="section-header" style="margin-bottom: 2rem;">
       <div>
-        <p class="eyebrow">Curriculum Vitae</p>
-        <h2 class="section-heading-sm">Interactive CV</h2>
+        <p class="eyebrow">Experience Highlights</p>
+        <h2 class="section-heading-sm">Selected Client Engagements</h2>
       </div>
       <div class="cv-toolbar-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="cv-height-toggle" data-expanded="false">Expand full height</button>
-        <a href="{{ p.cv_path }}" class="btn btn-ghost btn-sm">Open {{ p.cv_path }}</a>
-        <a href="{{ p.cv_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open in new tab &#8599;</a>
+        <button type="button" class="btn btn-primary btn-sm" id="cv-embed-toggle" aria-expanded="false" aria-controls="cv-embed-container">Show embedded cv.solom.no</button>
+        <a href="{{ p.cv_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open in new tab &#8599;</a>
       </div>
     </div>
 
-    <div class="cv-frame-shell" id="cv-frame-shell">
-      <div class="cv-frame-chrome" aria-hidden="true">
-        <span class="chrome-dot"></span>
-        <span class="chrome-dot"></span>
-        <span class="chrome-dot"></span>
-        <span class="chrome-url">{{ p.cv_url }}</span>
-      </div>
-      <div class="cv-iframe-wrap">
-        <iframe
-          src="{{ p.cv_url }}"
-          title="{{ p.name }} — Curriculum Vitae"
-          class="cv-iframe"
-          loading="lazy"
-        ></iframe>
+    <div id="cv-embed-container" class="is-hidden" hidden style="margin-bottom: 2.5rem;">
+      <div class="cv-frame-shell" id="cv-frame-shell">
+        <div class="cv-frame-chrome">
+          <span class="chrome-dot" aria-hidden="true"></span>
+          <span class="chrome-dot" aria-hidden="true"></span>
+          <span class="chrome-dot" aria-hidden="true"></span>
+          <span class="chrome-url">{{ p.cv_url }}</span>
+          <button type="button" class="btn btn-secondary btn-sm cv-chrome-btn" id="cv-height-toggle" data-expanded="false">Expand full height</button>
+        </div>
+        <div class="cv-iframe-wrap">
+          <iframe
+            data-src="{{ p.cv_url }}"
+            title="{{ p.name }} — Curriculum Vitae"
+            class="cv-iframe"
+            loading="lazy"
+          ></iframe>
+        </div>
       </div>
     </div>
 
-    <p class="cv-fallback-note">
-      Prefer a standalone view or PDF download? <a href="{{ p.cv_url }}" target="_blank" rel="noopener noreferrer">Open cv.solom.no directly</a> or visit <a href="{{ p.cv_path }}">{{ p.cv_path }}</a>.
-    </p>
+    <ol class="timeline-list">
+      {% for client in site.data.clients %}
+      <li class="timeline-item">
+        <div class="timeline-period">{{ client.period }}</div>
+        <div class="timeline-content">
+          <div class="client-card-head">
+            <h3>{{ client.name }}</h3>
+            <span class="badge {% if client.status contains 'Active' %}badge-amber{% endif %}">{{ client.status }}</span>
+          </div>
+          <p>{{ client.description }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
   </div>
 </section>

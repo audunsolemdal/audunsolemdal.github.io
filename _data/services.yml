@@ -1,67 +1,96 @@
-# Core consulting services — rendered on the homepage (full details live in about.md)
-- number: "01"
+# Core consulting services — single source of truth for homepage and /about/
+- id: platform
+  number: "01"
   label: Platform
   title: MVP Cloud Platforms & Infrastructure as Code
-  summary: "Greenfield Azure foundations and optimization of existing environments based on Microsoft's Cloud Adoption Framework — delivered as standardized Infrastructure as Code that remains your IP."
+  engagement: "2–4 week MVP · Ongoing architecture"
+  summary: "Greenfield Cloud Native foundations and optimization of existing environments — delivered as standardized Infrastructure as Code that remains your IP."
   highlights:
-    - High-level Cloud Adoption Framework (CAF) architecture
+    - High-level Cloud Native landing zone & platform architecture
     - Secure, scalable Infrastructure as Code & CI/CD pipelines
     - Operational documentation and handover training
+  deliverables:
+    - Reference cloud platform architecture tailored to your governance & compliance needs
+    - Production-ready Infrastructure as Code modules owned 100% by your organization
+    - Automated CI/CD pipelines with drift detection and policy guardrails
+    - Runbooks and hands-on handover sessions for your internal engineering team
   tags:
-    - Azure CAF
+    - Cloud Native
     - Infrastructure as Code
     - CI/CD
 
-- number: "02"
-  label: Security & Identity
-  title: Azure & Identity Security at Scale
-  summary: "Hardened enterprise cloud security built for high-trust public and private sector workloads."
-  highlights:
-    - Microsoft Entra ID, PIM & Conditional Access
-    - Software-Defined Networking (SDN)
-    - Least-privilege RBAC
-    - Azure Policy & compliant IaC guardrails
-  tags:
-    - Entra ID
-    - Zero Trust
-    - Azure Policy
-
-- number: "03"
-  label: Cloud Native & Platform Engineering
-  title: Kubernetes, Containers & Enterprise Git
-  summary: "Hands-on architecture and implementation for Kubernetes (AKS), container workloads, and enterprise version control and CI/CD across GitHub, Azure DevOps, and GitLab."
-  highlights:
-    - Azure Kubernetes Service (AKS) & cloud-native platforms
-    - Enterprise GitHub, Azure DevOps & GitLab governance
-    - Automated CI/CD pipelines at scale
-  tags:
-    - Kubernetes / AKS
-    - GitHub
-    - Azure DevOps
-    - GitLab
-
-- number: "04"
-  label: Enablement & CSP
-  title: Training, Workshops & Managed CSP
-  summary: "Tailored workshops and presentations to upskill your engineering teams — plus managed Azure operations, licensing, and cost optimization as a Cloud Service Provider."
-  highlights:
-    - Custom Azure, security & platform engineering workshops
-    - Managed cloud platform operations
-    - Licensing & cost optimization agreements
-  tags:
-    - Workshops
-    - Managed Azure
-    - CSP Licensing
-
-- number: "05"
+- id: ai
+  number: "02"
   label: Artificial Intelligence
   title: Practical AI for Everyday Efficiency
-  summary: "Move beyond AI hype to practical efficiency gains. We help organizations adopt Microsoft Azure AI and modern agentic workflows securely, integrated with your existing cloud platform and data."
+  engagement: "Discovery sprint · Workflow enablement"
+  summary: "Move beyond AI hype to practical efficiency gains. We help organizations adopt modern AI tools and agentic workflows securely, integrated with your existing cloud platform and data."
   highlights:
     - Identifying high-impact AI workflows that save time and reduce manual toil
-    - Secure Azure AI & Microsoft Foundry foundations with enterprise governance
+    - Secure, governed AI foundations aligned with your platform & data boundaries
     - Integrating AI into developer, platform engineering, and internal business workflows
+  deliverables:
+    - Prioritized backlog of practical, high-ROI AI workflows for engineering and operations
+    - Governed AI architecture integrated cleanly with your existing identity and network guardrails
+    - Safe developer and team enablement guidelines without compromising security or compliance
   tags:
-    - Azure AI
-    - Efficiency
+    - Practical AI
+    - Agentic Workflows
     - Governance & Security
+
+- id: security
+  number: "03"
+  label: Security & Identity
+  title: Cloud & Identity Security at Scale
+  engagement: "Security review · Embedded engineering"
+  summary: "Hardened enterprise cloud security built for high-trust public and private sector workloads."
+  highlights:
+    - Enterprise identity governance, PIM & Conditional Access
+    - Software-Defined Networking (SDN) & zero-trust segmentation
+    - Least-privilege RBAC & policy-as-code guardrails
+  deliverables:
+    - Identity hardening, least-privilege RBAC models, and automated role-assignment hygiene
+    - Hub-and-spoke / Software-Defined Networking (SDN) segmentation & private endpoints
+    - Compliant-by-default policy guardrails enforced directly in CI/CD pipelines
+  tags:
+    - Zero Trust
+    - Identity Security
+    - Policy as Code
+
+- id: cloud-native
+  number: "04"
+  label: Kubernetes & Delivery
+  title: Kubernetes, Containers & Enterprise Git
+  engagement: "Embedded platform engineer · Advisory"
+  summary: "Hands-on architecture and implementation for Kubernetes, container workloads, and enterprise version control & CI/CD across GitHub, Azure DevOps, and GitLab."
+  highlights:
+    - Production Kubernetes & Cloud Native container platforms
+    - Enterprise GitHub, Azure DevOps & GitLab governance
+    - Automated CI/CD pipelines at scale
+  deliverables:
+    - Production Kubernetes clusters with GitOps, workload identity, and observability
+    - Enterprise GitHub / Azure DevOps / GitLab repository governance & branch policies
+    - Reusable, hardened CI/CD workflow templates for application teams
+  tags:
+    - Kubernetes
+    - Containers
+    - GitHub & GitLab
+
+- id: workshops
+  number: "05"
+  label: Training & Workshops
+  title: Tailored Workshops & Team Enablement
+  engagement: "Half-day · Full-day · Custom series"
+  summary: "Practical, hands-on workshops and technical presentations of any kind — tailored to upskill your engineering, platform, and security teams."
+  highlights:
+    - Custom workshops on Cloud Native, Kubernetes, Security, IaC, or practical AI
+    - Interactive technical talks and architecture deep-dives
+    - Hands-on labs adapted to your team's real-world stack and challenges
+  deliverables:
+    - Tailored half-day or full-day workshop agenda built around your team's goals
+    - Practical exercises, reference repositories, and slide decks your team keeps
+    - Follow-up Q&A and actionable next steps for daily engineering work
+  tags:
+    - Workshops
+    - Team Enablement
+    - Technical Talks

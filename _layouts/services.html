@@ -1,0 +1,52 @@
+---
+layout: main
+full_bleed: true
+---
+<section class="section">
+  <div class="container">
+    <div class="catalog-intro">
+      <div class="prose" style="max-width: 66ch;">
+        {{ content }}
+      </div>
+      <nav class="anchor-pills" aria-label="Jump to service">
+        {% for svc in site.data.services %}
+        <a href="#{{ svc.id }}" class="anchor-pill"><span>{{ svc.number }}</span> {{ svc.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="service-catalog">
+      {% for svc in site.data.services %}
+      <article class="catalog-item" id="{{ svc.id }}">
+        <div class="catalog-item-main">
+          <div class="catalog-meta">
+            <span class="badge badge-amber">{{ svc.number }} &middot; {{ svc.label }}</span>
+            {% if svc.engagement %}<span class="badge">{{ svc.engagement }}</span>{% endif %}
+          </div>
+          <h2>{{ svc.title }}</h2>
+          <p class="catalog-summary">{{ svc.summary }}</p>
+          {% if svc.tags %}
+          <div class="tag-list" style="margin-top: 1.1rem;">
+            {% for tag in svc.tags %}
+            <span class="tag-chip">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="catalog-deliverables">
+          <p class="deliverables-heading">What you get</p>
+          <ul class="service-list">
+            {% for item in svc.deliverables %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+          <div style="margin-top: 1.25rem;">
+            <a href="{{ '/#contact' | relative_url }}" class="btn btn-primary btn-sm">Discuss {{ svc.label }} &rarr;</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

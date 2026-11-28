@@ -2,7 +2,7 @@
 layout: clients
 title: Our Clients
 eyebrow: Track Record
-subtitle: Norwegian public sector directorates and private organizations we have supported on their Microsoft Azure journey.
+subtitle: Norwegian public sector directorates and private organizations we have supported on their Cloud Native journey.
 permalink: /clients/
 ---
 
