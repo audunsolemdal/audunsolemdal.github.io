@@ -18,7 +18,8 @@
   summary: "Hardened enterprise cloud security built for high-trust public and private sector workloads."
   highlights:
     - Microsoft Entra, PIM & Conditional Access
-    - Private networking & least-privilege RBAC
+    - Software-Defined Networking (SDN)
+    - Least-privilege RBAC
     - Azure Policy & compliant IaC guardrails
   tags:
     - Entra ID
@@ -26,7 +27,7 @@
     - Azure Policy
 
 - number: "03"
-  label: Cloud Native & DevOps
+  label: Cloud Native & Platform Engineering
   title: Kubernetes, Containers & Enterprise Git
   summary: "Hands-on architecture and implementation for Kubernetes (AKS), container workloads, and enterprise version control & CI/CD across GitHub, Azure DevOps, and GitLab."
   highlights:
@@ -44,7 +45,7 @@
   title: Training, Workshops & Managed CSP
   summary: "Tailored workshops and presentations to upskill your engineering teams — plus managed Azure operations, licensing, and cost optimization as a Cloud Service Provider."
   highlights:
-    - Custom Azure, security & DevOps workshops
+    - Custom Azure, security & Platform Engineering workshops
     - Managed cloud platform operations
     - Licensing & cost optimization agreements
   tags:
@@ -59,7 +60,7 @@
   highlights:
     - Practical AI use-case discovery focused on measurable ROI
     - Secure Azure AI & Microsoft Foundry foundations with enterprise governance
-    - Integrating AI into developer, DevOps, and internal business workflows
+    - Integrating AI into developer, platform engineering, and internal business workflows
   tags:
     - Azure AI
     - AI Strategy

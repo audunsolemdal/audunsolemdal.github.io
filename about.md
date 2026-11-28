@@ -33,11 +33,11 @@ We provide high-quality guidance and quick, pragmatic implementation across:
 - **Enterprise Version Control at Scale** — GitHub, Azure DevOps, and GitLab.
 - **Kubernetes, Cloud Native & Container Solutions** — Production AKS and container-based platforms.
 - **CI/CD at Scale** — Establishing and optimizing automated delivery pipelines.
-- **Azure & Identity Security at Scale** — Microsoft Entra, Infrastructure as Code security, Private Networking, RBAC, Azure Policy, PIM, and Conditional Access.
+- **Azure & Identity Security at Scale** — Microsoft Entra, Infrastructure as Code security, Software-Defined Networking (SDN), least-privilege RBAC, Azure Policy, PIM, and Conditional Access.
 
 ### Training
 
-Tailored workshops, technical talks, or presentations on Azure, cloud security, Kubernetes, and DevOps topics of your choice. See our [past talks and presentations](/talks/).
+Tailored workshops, technical talks, or presentations on Azure, cloud security, Kubernetes, and Platform Engineering topics of your choice. See our [past talks and presentations](/talks/).
 
 ### Cloud Service Provider (CSP)
 
@@ -50,7 +50,7 @@ This can also be extended with licensing and cost optimization agreements for yo
 Getting real value out of AI requires more than turning on a tool — it takes clear use cases, clean data access, and proper security governance. We help organizations bridge the gap between AI potential and day-to-day business value:
 
 - **Use-Case Discovery & ROI** — Identifying where AI genuinely saves time, improves quality, or accelerates delivery.
-- **Secure Azure AI Foundations** — Deploying Microsoft Azure AI services within your existing landing zone, identity, and private networking guardrails.
+- **Secure Azure AI Foundations** — Deploying Microsoft Azure AI services within your existing landing zone, identity, and software-defined networking guardrails.
 - **Workflow & Developer Enablement** — Helping engineering and operations teams adopt AI safely in daily work without compromising security or compliance.
 
 ---
