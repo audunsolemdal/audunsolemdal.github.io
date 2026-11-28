@@ -43,7 +43,7 @@ full_bleed: true
         </li>
         <li>
           <span class="fact-label">Delivery</span>
-          <span class="fact-value">On-site &amp; Remote</span>
+          <span class="fact-value">Norway · UK &amp; US Remote</span>
         </li>
         <li>
           <span class="fact-label">Clients</span>
@@ -63,7 +63,7 @@ full_bleed: true
     <div class="logo-strip">
       {% for client in site.data.clients %}
       <a class="logo-tile" href="{{ '/clients/' | relative_url }}" title="{{ client.name }}">
-        <img src="{{ client.logo | relative_url }}" alt="{{ client.name }}" />
+        <img src="{{ client.logo | relative_url }}" alt="{{ client.name }}" loading="lazy" decoding="async" />
       </a>
       {% endfor %}
     </div>
@@ -258,7 +258,7 @@ full_bleed: true
         <p class="eyebrow">Get in touch</p>
         <h2 class="section-heading">Planning a cloud platform or need Cloud Native expertise?</h2>
         <p>
-          Curious to learn more about what we can offer? Reach out to discuss upcoming projects, Cloud Native architecture, advisory, or workshops — on-site in Trondheim or remotely.
+          Curious to learn more about what we can offer? Reach out to discuss upcoming projects, Cloud Native &amp; Azure architecture, advisory, or workshops — on-site in Norway or remotely across the UK, US, and Europe.
         </p>
         <div class="contact-quick-actions">
           <a href="mailto:{{ p.company_email }}" class="btn btn-primary btn-sm">Email {{ p.company_email }}</a>

@@ -1,20 +1,52 @@
 # Site settings
 title: Solom
-tagline: Your expert in the cloud
+tagline: Cloud Native & Platform Engineering Consulting
 email: post@solom.no
 description: >-
   Solom is a Trondheim-based Cloud Native consulting firm specializing in
-  Kubernetes, Infrastructure as Code, Platform Engineering, practical AI, and cloud security.
+  Microsoft Azure, Kubernetes, Infrastructure as Code, Platform Engineering,
+  practical AI, and cloud security — serving clients in Norway, the UK, and the US.
 baseurl: ""
 url: "https://solom.no"
+lang: en
+logo: /assets/img/logo.png
+author: Audun Solemdal
 twitter_username: ASolemdal
 github_username: audunsolemdal
+twitter:
+  username: ASolemdal
+  card: summary_large_image
+social:
+  name: Solom AS
+  links:
+    - https://www.linkedin.com/in/audun-solemdal/
+    - https://github.com/audunsolemdal
 permalink: /:year/:month/:title.html
 issues_repo: audunsolemdal/audunsolemdal.github.io
 excerpt_separator: "<!--more-->"
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/og-card.png
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      author: Audun Solemdal
 
 # Build settings
 markdown: kramdown
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - readme.md
+  - renovate.json
+  - assets/talks/.$*
+  - assets/talks/.~*

@@ -1,6 +1,7 @@
 ---
 layout: cv
-title: Our People
+title: Our People — Audun Solemdal
+description: Meet Audun Solemdal, Founder & Principal Cloud Platform Consultant at Solom AS. Microsoft Azure certified architect & Kubernetes platform engineer available in Norway and remotely for UK and US clients.
 permalink: /external-cv
 ---
 

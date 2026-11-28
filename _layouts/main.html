@@ -13,13 +13,13 @@
     })();
   </script>
   {% seo %}
+  <meta name="theme-color" content="#0b1f3a" />
   <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}" />
   <meta name="google-site-verification" content="pTUkCWb_kAda0PRYBi5XjVr9pRM4T-UsVGXizAGA1w8" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}" />
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+  {% include structured-data.html %}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -95,10 +95,10 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="{{ '/' | relative_url }}" aria-label="Solom Home">
-          <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Solom" class="footer-logo" />
+          <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Solom" class="footer-logo" loading="lazy" decoding="async" />
         </a>
         <p class="footer-tagline">
-          Cloud Native and platform engineering consulting based in Trondheim, Norway. Available on-site and remotely.
+          Cloud Native, Microsoft Azure, and platform engineering consulting based in Trondheim, Norway. Serving clients on-site and remotely across Norway, the UK, and the US.
         </p>
         <p class="footer-meta">Cloud Native Consulting &middot; Founded 2021</p>
       </div>

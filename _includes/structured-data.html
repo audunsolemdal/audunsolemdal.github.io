@@ -1,0 +1,192 @@
+{% assign p = site.data.profile %}
+{% if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "{{ site.url }}/#organization",
+  "name": "Solom AS",
+  "alternateName": "Solom",
+  "url": "{{ site.url }}",
+  "logo": "{{ '/assets/img/logo.png' | absolute_url }}",
+  "image": "{{ '/assets/img/og-card.png' | absolute_url }}",
+  "description": {{ site.description | strip | jsonify }},
+  "email": "{{ p.company_email }}",
+  "foundingDate": "{{ p.founded }}",
+  "founder": {
+    "@type": "Person",
+    "@id": "{{ site.url }}/#founder",
+    "name": "{{ p.name }}",
+    "jobTitle": "{{ p.role }}",
+    "url": "{{ '/external-cv' | absolute_url }}",
+    "sameAs": [
+      "{{ p.linkedin }}",
+      "{{ p.github }}"
+    ]
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Trondheim",
+    "addressCountry": "NO"
+  },
+  "areaServed": [
+    { "@type": "Country", "name": "Norway" },
+    { "@type": "Country", "name": "United Kingdom" },
+    { "@type": "Country", "name": "United States" },
+    { "@type": "Place", "name": "Europe" }
+  ],
+  "availableLanguage": ["English", "Norwegian"],
+  "knowsAbout": [
+    "Cloud Native",
+    "Kubernetes",
+    "Microsoft Azure",
+    "Azure Kubernetes Service",
+    "Platform Engineering",
+    "Infrastructure as Code",
+    "Terraform",
+    "Bicep",
+    "Cloud Security",
+    "Microsoft Entra ID",
+    "Zero Trust",
+    "DevOps",
+    "CI/CD",
+    "Practical AI",
+    "Agentic Workflows"
+  ],
+  "sameAs": [
+    "{{ p.linkedin }}",
+    "{{ p.github }}"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Cloud Native & Platform Engineering Consulting Services",
+    "itemListElement": [
+      {% for svc in site.data.services %}
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": {{ svc.title | jsonify }},
+          "description": {{ svc.summary | jsonify }},
+          "url": "{{ '/about/#' | append: svc.id | absolute_url }}"
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+}
+</script>
+{% endif %}
+
+{% if page.url == "/external-cv" or page.url == "/external-cv/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ site.url }}/#founder",
+  "name": "{{ p.name }}",
+  "jobTitle": "{{ p.role }}",
+  "description": {{ p.summary | jsonify }},
+  "email": "mailto:{{ p.email }}",
+  "url": "{{ '/external-cv' | absolute_url }}",
+  "worksFor": {
+    "@type": "Organization",
+    "@id": "{{ site.url }}/#organization",
+    "name": "Solom AS",
+    "url": "{{ site.url }}"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Trondheim",
+    "addressCountry": "NO"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Norwegian University of Science and Technology (NTNU)"
+  },
+  "knowsLanguage": ["Norwegian", "English"],
+  "knowsAbout": [
+    "Cloud Native",
+    "Kubernetes",
+    "Microsoft Azure",
+    "Platform Engineering",
+    "Infrastructure as Code",
+    "Cloud Security",
+    "Microsoft Entra ID",
+    "CI/CD",
+    "Practical AI"
+  ],
+  "sameAs": [
+    "{{ p.linkedin }}",
+    "{{ p.github }}",
+    "{{ p.cv_url }}"
+  ]
+}
+</script>
+{% endif %}
+
+{% if page.url == "/talks/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {% for talk in site.data.talks %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "item": {
+        "@type": "VideoObject",
+        "name": {{ talk.title | jsonify }},
+        "description": {{ talk.description | jsonify }},
+        "thumbnailUrl": "{{ talk.thumbnail | absolute_url }}",
+        "contentUrl": "{{ talk.video_url }}",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/{{ talk.youtube_id }}",
+        "inLanguage": "{% if talk.language == 'Norwegian' %}nb{% else %}en{% endif %}",
+        "author": {
+          "@type": "Person",
+          "@id": "{{ site.url }}/#founder",
+          "name": "{{ talk.speaker }}"
+        }
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}
+
+{% unless page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ '/' | absolute_url }}"
+    }{% if page.layout == "post" %},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "{{ '/blog/' | absolute_url }}"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ page.title | jsonify }},
+      "item": "{{ page.url | absolute_url }}"
+    }{% elsif page.title %},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ page.title | jsonify }},
+      "item": "{{ page.url | absolute_url }}"
+    }{% endif %}
+  ]
+}
+</script>
+{% endunless %}

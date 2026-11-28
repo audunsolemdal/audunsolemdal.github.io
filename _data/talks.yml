@@ -9,6 +9,7 @@
   topic: Cloud Security
   speaker: Audun Solemdal
   youtube_id: "-hTnuXZPuko"
+  thumbnail: "/assets/img/talk-tdc2024.jpg"
   thumbnail_position: "center center"
   description: Practical Azure security patterns presented at Trondheim Developer Conference 2024.
   takeaways:
@@ -24,7 +25,7 @@
   topic: Azure Governance
   speaker: Audun Solemdal
   youtube_id: "Ts2DtL2SPHg"
-  thumbnail: "https://i.ytimg.com/vi/Ts2DtL2SPHg/maxresdefault.jpg"
+  thumbnail: "/assets/img/talk-azure-risk.jpg"
   thumbnail_position: "50% 25%"
   description: Actionable controls, role assignment hygiene, and governance patterns for lowering risk across Azure environments.
   takeaways:

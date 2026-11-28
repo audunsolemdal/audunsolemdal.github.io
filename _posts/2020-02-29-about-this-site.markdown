@@ -12,4 +12,4 @@ Planning to eventually write some articles in one or more of the following areas
 - Cloud native
 - Kubernetes
 
-You can read more about me [here](/about.html).
+You can read more about me [here](/about/).
