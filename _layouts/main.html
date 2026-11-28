@@ -1,101 +1,131 @@
-<!DOCTYPE HTML>
-<!--
-	Strata by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {% seo %}
+  <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}" />
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}" />
+  <meta name="google-site-verification" content="pTUkCWb_kAda0PRYBi5XjVr9pRM4T-UsVGXizAGA1w8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Solom Home">
+        <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Solom" class="brand-logo" />
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Microsoft Partner</span>
+      </a>
 
-<html>
-	<head>
-		<title>Solom - Your expert in the cloud</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content; disown-opener; reflected-xss block; referrer no-referrer; require-sri-for script style; sandbox allow-forms allow-same-origin allow-scripts;"/>
-		<meta name="X-Content-Type-Options" content="nosniff"/>
-		<meta name="X-Frame-Options" content="SAMEORIGIN"/>
-		<meta name="X-XSS-Protection" content="1; mode=block"/>
-		<meta name="Permissions-Policy" content="accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"/>
-		<link rel="stylesheet" href="/assets/css/main.css" />
-		<link rel="shortcut icon" type="image/png" href="/favicon.png">
-		<meta name="google-site-verification" content="pTUkCWb_kAda0PRYBi5XjVr9pRM4T-UsVGXizAGA1w8" />
-	</head>
-	<body class="is-preload">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="{{ '/about/' | relative_url }}" class="nav-link{% if page.url == '/about/' %} is-active{% endif %}">Services</a>
+        <a href="{{ '/clients/' | relative_url }}" class="nav-link{% if page.url == '/clients/' %} is-active{% endif %}">Clients</a>
+        <a href="{{ '/external-cv' | relative_url }}" class="nav-link{% if page.url == '/external-cv' or page.url == '/external-cv/' %} is-active{% endif %}">Our People</a>
+        <a href="{{ '/talks/' | relative_url }}" class="nav-link{% if page.url == '/talks/' %} is-active{% endif %}">Talks</a>
+        <a href="{{ '/blog/' | relative_url }}" class="nav-link{% if page.url == '/blog/' or page.layout == 'post' %} is-active{% endif %}">Blog</a>
+        <a href="{{ '/#contact' | relative_url }}" class="btn btn-amber btn-sm">Contact</a>
+      </nav>
 
-		<!-- Header -->
-			<header id="header">
-				<div class="toggle-btn" onclick="toggleHeader()">
-				<span></span>
-				<span></span>
-				<span class="margin"></span>
-			</div>
-				<div class="inner">
-					<div id="collapse">
-					<a class="image fit" href="https://solom.no"><img src="/assets/img/logo.png" alt="Solom" /></a>
-					<p class="liquid">Your expert in the cloud</p>
-					</p>
-					<br />
-					<br class="liquid" />
-					<br class="liquid" />
-					{% for my_page in site.pages %}
-					
-					{% if my_page.title %} 
-						{% if my_page.title == "Articles by tag" or my_page.title == "Articles by category" or my_page.title == "Solom - Your expert in the cloud"   %} 
-							{% continue %}
-						{% endif %}
-					
-					<h4><a class="liquid" href="{{ my_page.url | prepend: site.baseurl }}">{{ my_page.title }}</a></h4>
-					{% endif %}
-				  {% endfor %}
-				</div>
-				</div>
-			</header>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
 
-			<div class="trigger">
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="{{ '/about/' | relative_url }}" class="mobile-link{% if page.url == '/about/' %} is-active{% endif %}">Services</a>
+        <a href="{{ '/clients/' | relative_url }}" class="mobile-link{% if page.url == '/clients/' %} is-active{% endif %}">Clients</a>
+        <a href="{{ '/external-cv' | relative_url }}" class="mobile-link{% if page.url == '/external-cv' or page.url == '/external-cv/' %} is-active{% endif %}">Our People</a>
+        <a href="{{ '/talks/' | relative_url }}" class="mobile-link{% if page.url == '/talks/' %} is-active{% endif %}">Talks</a>
+        <a href="{{ '/blog/' | relative_url }}" class="mobile-link{% if page.url == '/blog/' or page.layout == 'post' %} is-active{% endif %}">Blog</a>
+        <a href="{{ '/#contact' | relative_url }}" class="btn btn-amber mobile-cta">Contact us</a>
+      </div>
+    </div>
+  </header>
 
-			  </div>
+  <main id="main-content">
+    {% unless page.hide_header or layout.hide_header %}
+    <section class="page-banner">
+      <div class="container">
+        {% if page.eyebrow or layout.eyebrow %}
+        <p class="eyebrow">// {{ page.eyebrow | default: layout.eyebrow }}</p>
+        {% endif %}
+        <h1 class="page-title">{{ page.title }}</h1>
+        {% if page.subtitle or layout.subtitle %}
+        <p class="page-subtitle">{{ page.subtitle | default: layout.subtitle }}</p>
+        {% endif %}
+      </div>
+    </section>
+    {% endunless %}
 
-		<!-- Main -->
-			<div id="main">
+    {% if page.full_bleed or layout.full_bleed %}
+      {{ content }}
+    {% else %}
+    <section class="page-body">
+      <div class="container">
+        <div class="prose-shell">
+          {{ content }}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+  </main>
 
-				<!-- One -->
-					<section id="one">
-						<header class="major">
-							<h2 class="post-title">{{ page.title }}</h2>
-						</header>
-					</section>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="{{ '/' | relative_url }}" aria-label="Solom Home">
+          <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Solom" class="footer-logo" />
+        </a>
+        <p class="footer-tagline">
+          Cloud platform engineering &amp; Microsoft Azure consulting from Trondheim, Norway.
+        </p>
+        <p class="footer-mono">TRONDHEIM &middot; REMOTE &middot; MICROSOFT PARTNER</p>
+      </div>
 
-			<div class="post-content">
-				{{ content }}
-				</div>
+      <div>
+        <h2 class="footer-heading">Platform</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '/about/' | relative_url }}">Services</a></li>
+          <li><a href="{{ '/clients/' | relative_url }}">Clients</a></li>
+          <li><a href="{{ '/external-cv' | relative_url }}">Our People &amp; CV</a></li>
+          <li><a href="{{ '/talks/' | relative_url }}">Talks</a></li>
+        </ul>
+      </div>
 
-			</div>
-				
-		<!-- Footer -->
+      <div>
+        <h2 class="footer-heading">Writing</h2>
+        <ul class="footer-links">
+          <li><a href="{{ '/blog/' | relative_url }}">Blog Posts</a></li>
+          <li><a href="{{ '/categories/' | relative_url }}">Categories</a></li>
+          <li><a href="{{ '/tags/' | relative_url }}">Tags</a></li>
+          <li><a href="{{ '/feed.xml' | relative_url }}">RSS Feed</a></li>
+        </ul>
+      </div>
 
-			<footer id="footer">
-				<div class="inner">
-					<ul class="icons">
-						<li><a href="//www.github.com/audunsolemdal" class="icon brands fa-github"><span class="label">Github</span></a></li>
-						<li><a href="//www.linkedin.com/in/audun-solemdal/" class="icon brands fa-linkedin"><span class="label">Linkedin</span></a></li>
-						<li><a href="mailto:post@solom.no" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-						<li><a href="/" class="icon brands fa-dribbble"><span class="label">Dribbble</span></a></li>
-					</ul>
-					<ul class="copyright" >
-						<li class="liquid">by Audun Solemdal</li><li class="liquid"></li>
-					</ul>
-				</div>
-			</footer>
+      <div>
+        <h2 class="footer-heading">Connect</h2>
+        <ul class="footer-links">
+          <li><a href="mailto:post@solom.no">post@solom.no</a></li>
+          <li><a href="https://www.linkedin.com/in/audun-solemdal/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/audunsolemdal" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><span>Trondheim, Norway</span></li>
+        </ul>
+      </div>
+    </div>
 
-		<!-- Scripts -->
-			<script src="/assets/js/jquery.min.js"></script>
-			<script src="/assets/js/jquery.poptrox.min.js"></script>
-			<script src="/assets/js/browser.min.js"></script>
-			<script src="/assets/js/breakpoints.min.js"></script>
-			<script src="/assets/js/util.js"></script>
-			<script src="/assets/js/main.js"></script>
-			<script src="/assets/js/sidebar.js"></script>
-			<script src="/assets/js/search.js"></script>
+    <div class="container footer-bottom">
+      <p>&copy; {{ site.time | date: "%Y" }} Solom AS &middot; Audun Solemdal</p>
+      <p>solom.no</p>
+    </div>
+  </footer>
 
-	</body>
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
 </html>

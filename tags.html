@@ -1,44 +1,38 @@
 ---
 layout: main
 permalink: /tags/
-title: Articles by tag
+title: Articles by Tag
+eyebrow: ARCHIVE
+subtitle: Explore engineering posts grouped by tag.
 ---
-
+<div class="archive-jump">
+  {% for tag in site.tags %}
+    {% capture tag_name %}{{ tag | first }}{% endcapture %}
+    {% assign tag_slug = tag_name | slugify %}
+    <a class="tag-chip" href="#{{ tag_slug }}">#{{ tag_name }}</a>
+  {% endfor %}
+</div>
 
 <div id="archives">
-{% for tag in site.tags %}
+  {% for tag in site.tags %}
   <div class="archive-group">
     {% capture tag_name %}{{ tag | first }}{% endcapture %}
-    <div id="#{{ tag_name | slugize }}"></div>
-    <i class="fas fa-tag" word-wrap: break-word;> &nbsp;</i> 
-
-    <div class= "blocker" word-wrap: break-word;>
-      <h2 class="tag-head">{{ tag_name }} &nbsp;</h2>
-    </div>
-
-    <hr class="tight">
-
-    <a name="{{ tag_name | slugize }}"></a>
+    {% assign tag_slug = tag_name | slugify %}
+    <h2 class="archive-heading" id="{{ tag_slug }}">#{{ tag_name }}</h2>
     {% for post in site.tags[tag_name] %}
     <article class="archive-item">
-      <h3><a href="{{ site.baseurl }}{{ post.url }}">{{post.title}}</a></h3>
-      {{ post.date | date: "%b %-d, %Y" }}
-
-      {% if post %}
-        {% assign categories = post.categories %}
-      {% else %}
-        {% assign categories = page.categories %}
-      {% endif %}
-    
-      <i class="fas fa-folder-open"></i>
-      {% for category in categories %}
-      <a href="{{site.baseurl}}/categories/#{{category|slugize}}">{{category}}</a>
-      {% unless forloop.last %}&nbsp;{% endunless %}
-      {% endfor %}
-
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <div class="tag-list" style="margin-top: 0.4rem;">
+          {% for category in post.categories %}
+          {% assign cat_slug = category | slugify %}
+          <a class="meta-pill" href="{{ '/categories/#' | append: cat_slug | relative_url }}">{{ category }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <span class="client-period">{{ post.date | date: "%b %-d, %Y" }}</span>
     </article>
     {% endfor %}
-    <hr class="tight">
   </div>
-{% endfor %}
+  {% endfor %}
 </div>

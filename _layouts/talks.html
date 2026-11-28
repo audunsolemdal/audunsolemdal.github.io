@@ -1,3 +1,34 @@
 ---
 layout: main
+full_bleed: true
 ---
+<section class="section">
+  <div class="container">
+    {% assign intro = content | strip %}
+    {% if intro != "" %}
+    <div class="prose" style="margin-bottom: 2rem; max-width: 64ch;">
+      {{ content }}
+    </div>
+    {% endif %}
+
+    <div class="talks-grid">
+      {% for talk in site.data.talks %}
+      <article class="talk-card">
+        <div>
+          <div class="chip-row">
+            <span class="chip chip-amber">{{ talk.event }}</span>
+            <span class="chip chip-cyan">{{ talk.language }}</span>
+            <span class="chip">{{ talk.topic }}</span>
+          </div>
+          <h3>{{ talk.title }}</h3>
+          <p class="talk-speaker">{{ talk.description }} &mdash; {{ talk.speaker }}</p>
+        </div>
+        <div class="btn-row">
+          <a href="{{ talk.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-amber btn-sm">Watch video &#8599;</a>
+          <a href="{{ talk.slides_url | relative_url }}" class="btn btn-outline btn-sm">Slides (PDF)</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

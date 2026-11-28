@@ -1,45 +1,38 @@
 ---
 layout: main
 permalink: /categories/
-title: Articles by category
+title: Articles by Category
+eyebrow: ARCHIVE
+subtitle: Browse technical posts organized by category.
 ---
-
+<div class="archive-jump">
+  {% for category in site.categories %}
+    {% capture category_name %}{{ category | first }}{% endcapture %}
+    {% assign cat_slug = category_name | slugify %}
+    <a class="tag-chip" href="#{{ cat_slug }}">{{ category_name }}</a>
+  {% endfor %}
+</div>
 
 <div id="archives">
   {% for category in site.categories %}
-    <div class="archive-group">
-      {% capture category_name %}{{ category | first }}{% endcapture %}
-      <div id="#{{ category_name | slugize }}"></div>
-      <i class="fas fa-folder-open" word-wrap: break-word;> &nbsp;</i> 
-  
-      <div class= "blocker" word-wrap: break-word;>
-        <h2 class="category-head">{{ category_name }} &nbsp;</h2>
-      </div>
-
-
-    <hr class="tight">
-
-    <a name="{{ category_name | slugize }}"></a>
+  <div class="archive-group">
+    {% capture category_name %}{{ category | first }}{% endcapture %}
+    {% assign cat_slug = category_name | slugify %}
+    <h2 class="archive-heading" id="{{ cat_slug }}">{{ category_name }}</h2>
     {% for post in site.categories[category_name] %}
     <article class="archive-item">
-      <h3><a href="{{ site.baseurl }}{{ post.url }}">{{post.title}}</a></h3>
-      {{ post.date | date: "%b %-d, %Y" }}
-
-      {% if post %}
-        {% assign tags = post.tags %}
-      {% else %}
-        {% assign tags = page.tags %}
-      {% endif %}
-    
-    <i class="fas fa-tags" margin-left="1%"></i> 
-      {% for tag in tags %}
-      <a href="{{site.baseurl}}/tags/#{{tag|slugize}}">{{tag}}</a>
-      {% unless forloop.last %}&nbsp;{% endunless %}
-      {% endfor %}
-
+      <div>
+        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <div class="tag-list" style="margin-top: 0.4rem;">
+          {% for tag in post.tags %}
+          {% assign tag_slug = tag | slugify %}
+          <a class="tag-chip" href="{{ '/tags/#' | append: tag_slug | relative_url }}">#{{ tag }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <span class="client-period">{{ post.date | date: "%b %-d, %Y" }}</span>
     </article>
     {% endfor %}
-    <hr class="tight">
   </div>
-{% endfor %}
+  {% endfor %}
 </div>

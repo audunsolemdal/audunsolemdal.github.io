@@ -1,0 +1,35 @@
+# Add or update clients here — rendered automatically on the homepage and /clients/
+- name: Riksantikvaren
+  url: https://riksantikvaren.no/
+  logo: /assets/img/riksantikvaren.svg
+  period: "May 2025 – Present"
+  status: Active
+  description: Part-time cloud consulting via contract from the Norwegian Environment Agency.
+
+- name: Artsdatabanken
+  url: https://artsdatabanken.no/
+  logo: /assets/img/adb.png
+  period: "May 2023 – Present"
+  status: Active
+  description: Part-time cloud consulting via contract from the Norwegian Environment Agency.
+
+- name: Miljødirektoratet
+  url: https://miljodirektoratet.no
+  logo: /assets/img/mdir.png
+  period: "June 2022 – Present"
+  status: "Active · Full-time"
+  description: Full-time Cloud Consultant on the CCoE / Cloud Platform team at the Norwegian Environment Agency.
+
+- name: Helsedirektoratet
+  url: https://helsedirektoratet.no/
+  logo: /assets/img/hdir.png
+  period: "September 2021 – June 2022"
+  status: Full-time
+  description: Full-time DevOps & Cloud consulting supporting Norwegian health registries and cloud infrastructure.
+
+- name: Elekt
+  url: https://elekt.com/
+  logo: /assets/img/elekt.png
+  period: "April 2021 – December 2022"
+  status: Part-time
+  description: Part-time Azure & DevOps consulting for cloud-native delivery and infrastructure.

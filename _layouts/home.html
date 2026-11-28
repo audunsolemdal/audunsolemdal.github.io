@@ -1,0 +1,175 @@
+---
+layout: main
+hide_header: true
+full_bleed: true
+---
+{% assign p = site.data.profile %}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">// {{ page.hero_eyebrow | default: "MICROSOFT AZURE · PLATFORM ENGINEERING" }}</p>
+      <h1 class="hero-title">{{ page.hero_title_line1 | default: "Secure Azure foundations." }} <span class="gradient-text">{{ page.hero_title_accent | default: "Engineered as code." }}</span></h1>
+      <div class="hero-copy">
+        {{ content }}
+      </div>
+      <div class="btn-row">
+        <a href="{{ '/about/' | relative_url }}" class="btn btn-amber">Explore capabilities</a>
+        <a href="{{ '/external-cv' | relative_url }}" class="btn btn-outline">Our People &amp; CV</a>
+        <a href="#contact" class="btn btn-ghost">Contact us</a>
+      </div>
+
+      <div class="hero-meta-bar">
+        <div><strong>Since {{ p.founded }}</strong>{{ p.location }}</div>
+        <div><strong>Azure since {{ p.azure_since }}</strong>Public &amp; Private Sector</div>
+        <div><strong>Microsoft Partner</strong>Consulting &amp; CSP</div>
+      </div>
+    </div>
+
+    <aside class="stack-card" aria-label="Solom Azure Platform Stack">
+      <div class="stack-head">
+        <span>SOLOM // REFERENCE STACK</span>
+        <span style="color: #fbbf24;">&#9679; AZURE READY</span>
+      </div>
+      <div class="stack-layers">
+        <div class="stack-layer">
+          <div class="stack-layer-top">
+            <span class="stack-name">Identity &amp; Cloud Security</span>
+            <span class="stack-idx">01</span>
+          </div>
+          <div class="stack-tags">Microsoft Entra &middot; RBAC &middot; PIM &middot; Azure Policy &middot; Conditional Access</div>
+        </div>
+        <div class="stack-layer">
+          <div class="stack-layer-top">
+            <span class="stack-name">Landing Zone &amp; Infrastructure as Code</span>
+            <span class="stack-idx">02</span>
+          </div>
+          <div class="stack-tags">Cloud Adoption Framework &middot; Private Networking &middot; Standardized IaC (Your IP)</div>
+        </div>
+        <div class="stack-layer">
+          <div class="stack-layer-top">
+            <span class="stack-name">Kubernetes &amp; Cloud Native</span>
+            <span class="stack-idx">03</span>
+          </div>
+          <div class="stack-tags">Azure Kubernetes Service (AKS) &middot; Containers &middot; GitOps</div>
+        </div>
+        <div class="stack-layer">
+          <div class="stack-layer-top">
+            <span class="stack-name">Delivery Pipelines &amp; Managed CSP</span>
+            <span class="stack-idx">04</span>
+          </div>
+          <div class="stack-tags">GitHub &middot; Azure DevOps &middot; GitLab &middot; Managed Operations &amp; Licensing</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Selected clients">
+  <div class="container">
+    <p class="trust-label">Selected clients across public &amp; private sectors</p>
+    <div class="logo-strip">
+      {% for client in site.data.clients %}
+      <a class="logo-badge-light" href="{{ '/clients/' | relative_url }}" title="{{ client.name }}">
+        <img src="{{ client.logo | relative_url }}" alt="{{ client.name }}" />
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">// CAPABILITIES</p>
+        <h2 class="section-heading">Built for organizations scaling on Azure</h2>
+        <p class="section-lead">
+          Specialized engineering paired with broad operational experience — helping your team ship secure, cost-efficient cloud platforms in record time.
+        </p>
+      </div>
+      <a href="{{ '/about/' | relative_url }}" class="btn btn-outline">Full service catalog &rarr;</a>
+    </div>
+
+    <div class="bento-grid">
+      {% for svc in site.data.services %}
+      <article class="bento-card {% if forloop.index == 1 %}span-7{% elsif forloop.index == 2 %}span-5{% else %}span-6{% endif %}">
+        <span class="chip {% if forloop.index == 1 %}chip-amber{% elsif forloop.index == 2 %}chip-cyan{% endif %}">{{ svc.number }} &middot; {{ svc.label | upcase }}</span>
+        <h3>{{ svc.title }}</h3>
+        <p>{{ svc.summary }}</p>
+        {% if svc.highlights %}
+        <ul class="bento-list">
+          {% for item in svc.highlights %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if svc.tags %}
+        <div class="tech-tags">
+          {% for t in svc.tags %}
+          <span class="tech-tag">{{ t }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-elevated">
+  <div class="container">
+    <div class="dossier-card">
+      <div>
+        <p class="eyebrow">// PRINCIPAL CONSULTANT</p>
+        <h2 class="dossier-name">Direct access to senior expertise</h2>
+        <p class="dossier-lead">
+          Solom is run by <strong>{{ p.name }}</strong> — {{ p.summary }}
+        </p>
+        <div class="btn-row">
+          <a href="{{ '/external-cv' | relative_url }}" class="btn btn-amber">View Our People &amp; CV</a>
+          <a href="{{ '/talks/' | relative_url }}" class="btn btn-outline">Watch Talks</a>
+        </div>
+      </div>
+      <div class="dossier-side">
+        <p class="mono-label">RECENT SPEAKING &amp; WRITING</p>
+        <ul class="cert-grid">
+          {% for talk in site.data.talks %}
+          <li><span class="cert-dot"></span><a href="{{ talk.video_url }}" target="_blank" rel="noopener noreferrer">{{ talk.event }}: {{ talk.title }} &#8599;</a></li>
+          {% endfor %}
+          {% for post in site.posts limit:2 %}
+          <li><span class="cert-dot"></span><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-panel">
+      <div>
+        <p class="eyebrow">// CONTACT</p>
+        <h2 class="section-heading">Ready to build or modernize your Azure platform?</h2>
+        <p>
+          Reach out if you want to connect, discuss an upcoming cloud project, or explore consulting, training, or CSP options.
+        </p>
+      </div>
+      <ul class="contact-cards">
+        <li>
+          <span class="contact-k">Email</span>
+          <span class="contact-v"><a href="mailto:{{ p.company_email }}">{{ p.company_email }}</a></span>
+        </li>
+        <li>
+          <span class="contact-k">LinkedIn</span>
+          <span class="contact-v"><a href="{{ p.linkedin }}" target="_blank" rel="noopener noreferrer">{{ p.name }} &#8599;</a></span>
+        </li>
+        <li>
+          <span class="contact-k">Location</span>
+          <span class="contact-v">{{ p.location }} &middot; {{ p.availability }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
