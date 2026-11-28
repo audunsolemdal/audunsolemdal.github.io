@@ -8,7 +8,7 @@ founded: "2021"
 azure_since: "2018"
 education: BSc in IT Operations, NTNU
 languages: Norwegian (Native), English (Fluent)
-focus: Azure, AKS, IaC, Entra Security
+focus: Azure, AKS, IaC, Entra ID Security
 email: audun@solom.no
 company_email: post@solom.no
 linkedin: https://www.linkedin.com/in/audun-solemdal/
@@ -16,7 +16,7 @@ github: https://github.com/audunsolemdal
 cv_url: https://cv.solom.no
 cv_path: /online-cv
 cv_projects_path: /online-cv#projects
-summary: "Cloud platform engineering consultant specializing in Microsoft Azure, Kubernetes (AKS), Infrastructure as Code, CI/CD, and enterprise cloud & identity security."
+summary: "Cloud platform engineering consultant specializing in Microsoft Azure, Kubernetes (AKS), Infrastructure as Code, CI/CD, and enterprise cloud and identity security."
 certifications:
   - Azure Solutions Architect Expert
   - Azure DevOps Engineer Expert
