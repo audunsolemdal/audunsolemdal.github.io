@@ -1,31 +1,79 @@
 ---
 layout: main
+full_bleed: true
+eyebrow: OUR PEOPLE & CV
+subtitle: Meet founder Audun Solemdal — 5x Microsoft Certified cloud platform architect and DevOps consultant.
 ---
-
-<style>
-    .ui-resizable-helper { border: 1px dotted gray; }
-    .resizable{display:block; width:1100px; height:2500px; padding:10px; border:2px solid gray; overflow:hidden; position:relative;}
-    iframe{ width:100%; height:100%;
-    }
-    </style>
-    
-    <link href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/themes/start/jquery-ui.css" rel="stylesheet"/>
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.4/jquery.min.js"></script>
-    <script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8/jquery-ui.min.js"></script>
-    <script>
-    document.addEventListener('DataPageReady', function (event) {
-    $( ".content" ).resizable({
-    animate: true, animateEasing: 'swing', animateDuration: 500
-    });
-    });
-    </script>
-
-<section id="two">
-    <p>Load the CV in a new window
-        <a href="/online-cv"> here </a> if you are having issues.</p>
-
-    <div class="resizable">
-        <iframe scrolling="no" src="https://cv.solom.no"></iframe>
+{% assign p = site.data.profile %}
+<section class="section">
+  <div class="container">
+    <div class="leader-band">
+      <div>
+        <div class="insight-meta" style="margin-bottom: 0.75rem;">
+          <span class="tag-pill tag-pill-gold">{{ p.role }}</span>
+          <span class="tag-pill">{{ p.partner_status }}</span>
+          <span class="tag-pill">{{ p.location }}</span>
+        </div>
+        <h2 class="leader-name">{{ p.name }}</h2>
+        <p class="leader-summary">{{ p.summary }}</p>
+        <div class="leader-note">
+          {{ content }}
+        </div>
+        <div class="btn-row" style="margin-top: 1.5rem;">
+          <a href="{{ p.cv_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-azure">Open full CV &#8599;</a>
+          <a href="{{ p.cv_projects_path }}" class="btn btn-outline">Project history</a>
+          <a href="{{ p.linkedin }}" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn</a>
+          <a href="mailto:{{ p.email }}" class="btn btn-ghost">{{ p.email }}</a>
+        </div>
       </div>
-      
+
+      <aside class="cert-box" aria-label="Certifications and Education">
+        <p class="cert-box-title">Microsoft Certifications ({{ p.certifications.size }})</p>
+        <ul class="cert-list">
+          {% for cert in p.certifications %}
+          <li>{{ cert }}</li>
+          {% endfor %}
+        </ul>
+        <p class="cert-box-edu"><strong>Education:</strong> {{ p.education }}</p>
+        <p class="cert-box-edu"><strong>Languages:</strong> {{ p.languages }}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section-mist">
+  <div class="container">
+    <div class="cv-toolbar">
+      <div>
+        <p class="eyebrow">CURRICULUM VITAE</p>
+        <h2 class="section-heading-sm">Embedded CV Viewer</h2>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline btn-sm" id="cv-height-toggle" data-expanded="false">Expand full height</button>
+        <a href="{{ p.cv_path }}" class="btn btn-ghost btn-sm">{{ p.cv_path }}</a>
+        <a href="{{ p.cv_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-azure btn-sm">Open cv.solom.no &#8599;</a>
+      </div>
+    </div>
+
+    <div class="cv-frame-shell" id="cv-frame-shell">
+      <div class="cv-frame-chrome" aria-hidden="true">
+        <span class="chrome-dot"></span>
+        <span class="chrome-dot"></span>
+        <span class="chrome-dot"></span>
+        <span class="chrome-url">{{ p.cv_url }}</span>
+      </div>
+      <div class="cv-iframe-wrap">
+        <iframe
+          src="{{ p.cv_url }}"
+          title="{{ p.name }} — Curriculum Vitae"
+          class="cv-iframe"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
+    <p class="cv-fallback-note">
+      For printing or PDF download, <a href="{{ p.cv_url }}" target="_blank" rel="noopener noreferrer">open cv.solom.no in a new tab</a> or visit <a href="{{ p.cv_path }}">{{ p.cv_path }}</a>.
+    </p>
+  </div>
 </section>

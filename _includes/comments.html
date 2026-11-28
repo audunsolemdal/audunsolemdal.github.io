@@ -1,126 +1,108 @@
 {% assign issues_repo = site.issues_repo %}
 {% assign issue_id = include.issue_id %}
 
-<section id="comments">
+<section id="comments" class="comments-block">
   <div class="comment-actions">
     <h2>Comments <span id="comments-count"></span></h2>
     <a
-      class="button"
+      class="btn btn-outline btn-sm"
       href="https://github.com/{{ issues_repo }}/issues/{{ issue_id }}"
-      >Post comment</a
-    >
+      target="_blank"
+      rel="noopener noreferrer"
+    >Post comment on GitHub</a>
   </div>
-  <br>
-  <div id="comments-wrapper">
-    Loading...
+  <div id="comments-wrapper" class="comments-wrapper">
+    <p class="comments-status">Loading comments&hellip;</p>
   </div>
 </section>
 
-<script src="https://unpkg.com/marked@0.3.6/marked.min.js"></script>
-<script src="https://unpkg.com/dompurify@1.0.8/dist/purify.min.js"></script>
-<script src="https://unpkg.com/dayjs@1.8.21/dayjs.min.js"></script>
-<script src="https://unpkg.com/dayjs@1.7.8/plugin/relativeTime.js"></script>
-
-<!-- Comments script -->
 <script>
-    const commentsSection = document.getElementById('comments');
-    const commentsWrapper = commentsSection.querySelector('#comments-wrapper');
-    const commentsCount = commentsSection.querySelector('#comments-count');
+(function () {
+  var commentsSection = document.getElementById('comments');
+  if (!commentsSection) return;
+  var commentsWrapper = commentsSection.querySelector('#comments-wrapper');
+  var commentsCount = commentsSection.querySelector('#comments-count');
 
-    const commentsObserver = new IntersectionObserver((entries, self) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      fetchComments(); // this is the important part
-      self.unobserve(entry.target);
+  var commentScripts = [
+    'https://unpkg.com/marked@0.3.6/marked.min.js',
+    'https://unpkg.com/dompurify@1.0.8/dist/purify.min.js',
+    'https://unpkg.com/dayjs@1.8.21/dayjs.min.js',
+    'https://unpkg.com/dayjs@1.7.8/plugin/relativeTime.js'
+  ];
+
+  var loadScript = function (src) {
+    return new Promise(function (resolve, reject) {
+      var el = document.createElement('script');
+      el.onload = resolve;
+      el.onerror = reject;
+      el.src = src;
+      document.body.appendChild(el);
+    });
+  };
+
+  var renderComments = function (comments) {
+    dayjs.extend(dayjs_plugin_relativeTime);
+    commentsCount.innerText = '(' + comments.length + ')';
+
+    var list = document.createElement('ol');
+    list.className = 'comments-list';
+    list.setAttribute('aria-label', 'Comments on this blog post');
+
+    list.innerHTML = comments
+      .sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1; })
+      .map(function (comment) {
+        var datePosted = dayjs(comment.created_at).fromNow();
+        var user = comment.user;
+        var body = DOMPurify.sanitize(marked(comment.body));
+        var postedByAuthor = comment.author_association === 'OWNER';
+        var edited = comment.created_at !== comment.updated_at;
+
+        return '<li class="comment-card">' +
+          '<div class="commenter">' +
+            '<img src="' + user.avatar_url + '" alt="" aria-hidden="true" class="comment-avatar" />' +
+            '<div class="commenter-meta">' +
+              '<a href="https://github.com/' + user.login + '" class="comment-username" target="_blank" rel="noopener noreferrer">' + user.login + '</a>' +
+              (postedByAuthor ? ' <span class="tag-pill tag-pill-gold">Author</span>' : '') +
+              (edited ? ' <span class="tag-pill">Edited</span>' : '') +
+              '<div class="comment-date">commented <time datetime="' + comment.created_at + '">' + datePosted + '</time></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="comment-body prose">' + body + '</div>' +
+        '</li>';
+      })
+      .join('');
+
+    commentsWrapper.innerHTML = '';
+    commentsWrapper.appendChild(list);
+  };
+
+  var fetchComments = async function () {
+    try {
+      var res = await fetch('https://api.github.com/repos/{{ issues_repo }}/issues/{{ issue_id }}/comments');
+      var comments = await res.json();
+      if (!Array.isArray(comments) || !comments.length) {
+        commentsWrapper.innerHTML = '<p class="comments-status">No comments yet. Start the discussion on GitHub.</p>';
+        return;
+      }
+      await Promise.all(commentScripts.map(loadScript));
+      renderComments(comments);
+    } catch (e) {
+      commentsWrapper.innerHTML = '<p class="comments-status">Unable to retrieve comments right now.</p>';
     }
-  });
-}, { rootMargin: '200px 0px 0px 0px' });
+  };
 
-commentsObserver.observe(commentsSection);
-
-const fetchComments = async () => {
-  try {
-    const comments = await (await fetch(
-      'https://api.github.com/repos/{{ issues_repo }}/issues/{{ issue_id }}/comments'
-    )).json();
-    initRenderComments(comments);
-  } catch (e) {
-    commentsWrapper.innerHTML = `<p>Unable to retrieve the comments for this post.</p>`;
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries, self) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          fetchComments();
+          self.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '200px 0px 0px 0px' });
+    observer.observe(commentsSection);
+  } else {
+    fetchComments();
   }
-}
-
-const loadScript = (src) => {
-  const scriptElement = document.createElement('script');
-  document.body.appendChild(scriptElement);
-
-  return new Promise((resolve) => {
-    scriptElement.onload = resolve;
-
-    // Important to register onload before setting src
-    scriptElement.src = src;
-  });
-}
-
-const commentScripts = [
-  'https://unpkg.com/marked@0.3.6/marked.min.js',
-  'https://unpkg.com/dompurify@1.0.8/dist/purify.min.js',
-  'https://unpkg.com/dayjs@1.8.21/dayjs.min.js',
-  'https://unpkg.com/dayjs@1.7.8/plugin/relativeTime.js',
-];
-
-// Reminder: this gets called when the viewport intersects with the comments section
-const initRenderComments = async (comments) => {
-  if (!comments.length) {
-    commentsWrapper.innerHTML = `<p>No comments yet 👀 Be the first to post!</p>`;
-    return;
-  }
-
-  // Load all comment script dependencies async
-  await Promise.all(commentScripts.map((script) => loadScript(script)));
-  renderComments(comments);
-}
-
-const renderComments = (comments) => {
-  // load the relativeTime plugin for dayjs so we can express dates relative to now
-  dayjs.extend(dayjs_plugin_relativeTime);
-
-  commentsCount.innerText = `(${comments.length})`;
-
-  const commentsList = document.createElement('ol');
-  commentsList.className = 'comments-list';
-  commentsList.setAttribute('aria-label', 'Comments on this blog post');
-
-  commentsList.innerHTML = comments
-  .sort((comment1, comment2) => {
-    return comment1.created_at < comment2.created_at ? 1 : -1;
-  })
-  .map(comment => {
-    const datePosted = dayjs(comment.created_at).fromNow();
-    const user = comment.user;
-    const body = DOMPurify.sanitize(marked(comment.body));
-    const postedByAuthor = comment.author_association === 'OWNER';
-    const edited = comment.created_at !== comment.updated_at;
-
-    return `<li class="comment">
-                <div class="commenter">
-                    <img src="${user.avatar_url}" alt="" aria-hidden="true" class="meta avatar" style="max-width:48px;width:100%;max-height:48px;height:100%" />
-                    <a
-                        href="https://github.com/${user.login}"
-                        class="meta username"
-                        >${user.login}</a
-                    > 
-                    <div class="meta date-posted">commented <time datetime="${comment.created_at}">${datePosted}</time></div> 
-                    ${postedByAuthor ? '<span class="meta tag author-badge">Author</span>' : ''}
-                    ${edited ? `<span class="meta comment-edited">Edited</span>` : ''}
-                </div>
-                <br />
-                <div class="comment-body">${body}</div>
-            </li>`;
-  })
-  .join('');
-
-  commentsWrapper.innerHTML = '';
-  commentsWrapper.appendChild(commentsList);
-}
-
-  </script>
+})();
+</script>

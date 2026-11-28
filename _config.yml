@@ -1,22 +1,17 @@
-# Welcome to Jekyll!
-#
-# This config file is meant for settings that affect your whole blog, values
-# which you are expected to set up once and rarely need to edit after that.
-# For technical reasons, this file is *NOT* reloaded automatically when you use
-# 'jekyll serve'. If you change this file, please restart the server process.
-
 # Site settings
-title: Tech blog for Solom
+title: Solom
+tagline: Your expert in the cloud
 email: post@solom.no
-description: > # this means to ignore newlines until "baseurl:"
-  Blog posts on Azure, DevOps, Kubernetes and Cloud native
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://solom.no" # the base hostname & protocol for your site
+description: >-
+  Solom is a Trondheim-based cloud consulting firm specializing in Microsoft
+  Azure, Infrastructure as Code, Kubernetes, DevOps, and cloud security.
+baseurl: ""
+url: "https://solom.no"
 twitter_username: ASolemdal
 github_username: audunsolemdal
 permalink: /:year/:month/:title.html
 issues_repo: audunsolemdal/audunsolemdal.github.io
-excerpt_separator: "<!--more-->" # Use excerpts on front page
+excerpt_separator: "<!--more-->"
 
 # Build settings
 markdown: kramdown

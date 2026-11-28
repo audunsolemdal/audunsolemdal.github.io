@@ -1,0 +1,229 @@
+---
+layout: main
+hide_header: true
+full_bleed: true
+---
+{% assign p = site.data.profile %}
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <p class="eyebrow eyebrow-light">{{ page.hero_eyebrow | default: "SOLOM AS · TRONDHEIM & REMOTE · MICROSOFT PARTNER" }}</p>
+      <h1 class="hero-title">{{ page.hero_title | default: "Enterprise-grade Microsoft Azure platforms, delivered with Nordic precision." }}</h1>
+      <div class="hero-copy">
+        {{ content }}
+      </div>
+      <div class="btn-row">
+        <a href="{{ '/about/' | relative_url }}" class="btn btn-azure">Explore Services</a>
+        <a href="{{ '/clients/' | relative_url }}" class="btn btn-outline-light">Client Track Record</a>
+        <a href="{{ '/external-cv' | relative_url }}" class="btn btn-ghost-light">Our People &amp; CV &rarr;</a>
+      </div>
+    </div>
+
+    <div class="hero-metrics" aria-label="Key company facts">
+      <div class="metric-cell">
+        <span class="metric-num">{{ p.founded }}</span>
+        <span class="metric-label">Founded in Trondheim</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">{{ p.azure_since }}</span>
+        <span class="metric-label">Hands-on Azure since</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">{{ p.certifications.size }}&times;</span>
+        <span class="metric-label">Microsoft Azure Certified</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-num">CSP</span>
+        <span class="metric-label">Microsoft Partner &amp; Reseller</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="swiss-header">
+      <span class="swiss-index">01 / CAPABILITIES</span>
+      <div class="swiss-title-col">
+        <h2 class="section-heading">Structured cloud consulting from landing zone to daily operations</h2>
+        <p class="section-lead">
+          We deliver secure, standardized Microsoft Azure environments managed through Infrastructure as Code — ensuring full IP ownership and operational clarity.
+        </p>
+      </div>
+    </div>
+
+    <div class="swiss-grid-2">
+      {% for svc in site.data.services %}
+      <article class="swiss-card">
+        <div class="swiss-card-top">
+          <span class="swiss-num">{{ svc.number }}</span>
+          <span class="tag-pill">{{ svc.label }}</span>
+        </div>
+        <h3>{{ svc.title }}</h3>
+        <p>{{ svc.summary }}</p>
+        {% if svc.highlights %}
+        <ul class="swiss-list">
+          {% for item in svc.highlights %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+
+    <div style="margin-top: 2rem;">
+      <a href="{{ '/about/' | relative_url }}" class="btn btn-outline">Read detailed service overview &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-mist">
+  <div class="container">
+    <div class="swiss-header">
+      <span class="swiss-index">02 / TRACK RECORD</span>
+      <div class="swiss-title-col">
+        <h2 class="section-heading">Trusted by Norwegian public agencies and private enterprises</h2>
+        <p class="section-lead">
+          Long-term cloud platform and DevOps engagements across critical public-sector directorates and modern technology organizations.
+        </p>
+      </div>
+    </div>
+
+    <div class="client-strip-grid">
+      {% for client in site.data.clients %}
+      <a class="client-mini-card" href="{{ '/clients/' | relative_url }}">
+        <div class="client-mini-logo">
+          <img src="{{ client.logo | relative_url }}" alt="{{ client.name }}" />
+        </div>
+        <div class="client-mini-meta">
+          <strong>{{ client.name }}</strong>
+          <span>{{ client.period }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="btn-row" style="margin-top: 2rem;">
+      <a href="{{ '/clients/' | relative_url }}" class="btn btn-azure btn-sm">All clients &amp; engagements</a>
+      <a href="{{ p.cv_projects_path }}" class="btn btn-outline btn-sm">Technical project history &#8599;</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="swiss-header">
+      <span class="swiss-index">03 / LEADERSHIP</span>
+      <div class="swiss-title-col">
+        <h2 class="section-heading">Boutique focus with principal-level accountability</h2>
+      </div>
+    </div>
+
+    <div class="leader-band">
+      <div>
+        <span class="tag-pill tag-pill-gold">{{ p.role }}</span>
+        <h3 class="leader-name">{{ p.name }}</h3>
+        <p class="leader-summary">{{ p.summary }}</p>
+        <p class="leader-note">
+          Solom is currently operated by Audun Solemdal — meaning you work directly with a senior cloud platform architect from initial design through implementation and handover.
+        </p>
+        <div class="btn-row" style="margin-top: 1.5rem;">
+          <a href="{{ '/external-cv' | relative_url }}" class="btn btn-azure">View Our People &amp; CV</a>
+          <a href="{{ p.cv_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open cv.solom.no &#8599;</a>
+        </div>
+      </div>
+
+      <div class="cert-box">
+        <p class="cert-box-title">Verified Microsoft Credentials</p>
+        <ul class="cert-list">
+          {% for cert in p.certifications %}
+          <li>{{ cert }}</li>
+          {% endfor %}
+        </ul>
+        <p class="cert-box-edu"><strong>Education:</strong> {{ p.education }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-mist">
+  <div class="container">
+    <div class="swiss-header">
+      <span class="swiss-index">04 / INSIGHTS</span>
+      <div class="swiss-title-col">
+        <h2 class="section-heading">Conference talks &amp; engineering notes</h2>
+      </div>
+    </div>
+
+    <div class="insights-split">
+      <div class="insights-col">
+        <div class="insights-col-head">
+          <h3>Talks &amp; Presentations</h3>
+          <a href="{{ '/talks/' | relative_url }}">View all &rarr;</a>
+        </div>
+        {% for talk in site.data.talks %}
+        <article class="insight-row">
+          <div class="insight-meta">
+            <span class="tag-pill tag-pill-gold">{{ talk.event }}</span>
+            <span class="tag-pill">{{ talk.language }}</span>
+          </div>
+          <h4>{{ talk.title }}</h4>
+          <p>{{ talk.description }}</p>
+          <div class="btn-row">
+            <a href="{{ talk.video_url }}" target="_blank" rel="noopener noreferrer" class="text-link">Watch video &#8599;</a>
+            <a href="{{ talk.slides_url | relative_url }}" class="text-link">Download slides (PDF)</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="insights-col">
+        <div class="insights-col-head">
+          <h3>Recent Blog Posts</h3>
+          <a href="{{ '/blog/' | relative_url }}">View all &rarr;</a>
+        </div>
+        {% for post in site.posts limit:3 %}
+        <article class="insight-row">
+          <span class="mono-date">{{ post.date | date: "%B %-d, %Y" }}</span>
+          <h4><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h4>
+          <a href="{{ post.url | relative_url }}" class="text-link">Read article &rarr;</a>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="swiss-header">
+      <span class="swiss-index">05 / CONTACT</span>
+      <div class="swiss-title-col">
+        <h2 class="section-heading">Start a conversation</h2>
+        <p class="section-lead">
+          Curious how Solom can support your next Azure platform, security initiative, or workshop? Reach out directly.
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-cell">
+        <span class="contact-k">Direct Email</span>
+        <a href="mailto:{{ p.company_email }}" class="contact-v">{{ p.company_email }}</a>
+        <p>For consulting inquiries, CSP agreements, and workshops.</p>
+      </div>
+      <div class="contact-cell">
+        <span class="contact-k">LinkedIn</span>
+        <a href="{{ p.linkedin }}" target="_blank" rel="noopener noreferrer" class="contact-v">{{ p.name }} &#8599;</a>
+        <p>Connect directly for availability and project discussions.</p>
+      </div>
+      <div class="contact-cell">
+        <span class="contact-k">Location &amp; Delivery</span>
+        <span class="contact-v">{{ p.location }}</span>
+        <p>{{ p.availability }}.</p>
+      </div>
+    </div>
+  </div>
+</section>
