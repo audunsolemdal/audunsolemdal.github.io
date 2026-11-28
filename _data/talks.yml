@@ -1,10 +1,20 @@
 # Add or update talks and presentations here — rendered on /talks/ and the homepage
-- title: How to impress your security team in the cloud
+# Optional preview controls:
+#   thumbnail: custom image path (e.g. /assets/img/my-talk.png) or full URL; defaults to YouTube maxresdefault.jpg
+#   thumbnail_position: CSS object-position crop window (e.g. "50% 25%", "center top", "center center")
+#   video_start: optional start timestamp in seconds for the YouTube embed
+- title: How to impress your Security team in the cloud
   event: TDC 2024
   language: Norwegian
   topic: Cloud Security
   speaker: Audun Solemdal
+  youtube_id: "-hTnuXZPuko"
+  thumbnail_position: "center center"
   description: Practical Azure security patterns presented at Trondheim Developer Conference 2024.
+  takeaways:
+    - Designing Azure environments that make security teams allies instead of blockers
+    - Practical Entra ID, PIM, and Conditional Access guardrails
+    - Embedding least-privilege and policy checks directly into IaC pipelines
   video_url: https://www.youtube.com/watch?v=-hTnuXZPuko
   slides_url: /assets/talks/tdc2024.pdf
 
@@ -13,6 +23,13 @@
   language: English
   topic: Azure Governance
   speaker: Audun Solemdal
+  youtube_id: "Ts2DtL2SPHg"
+  thumbnail: "https://i.ytimg.com/vi/Ts2DtL2SPHg/maxresdefault.jpg"
+  thumbnail_position: "50% 25%"
   description: Actionable controls, role assignment hygiene, and governance patterns for lowering risk across Azure environments.
+  takeaways:
+    - Auditing and tightening Azure RBAC scope levels across management groups and subscriptions
+    - Eliminating standing privileged access with just-in-time elevation
+    - Using Azure Policy to prevent drift before resources reach production
   video_url: https://www.youtube.com/watch?v=Ts2DtL2SPHg
   slides_url: /assets/talks/reducing-azure-risk.pdf

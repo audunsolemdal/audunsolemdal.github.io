@@ -1,8 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('solom-theme') === 'light') {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
   {% seo %}
   <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}" />
@@ -29,6 +38,10 @@
         <a href="{{ '/external-cv' | relative_url }}" class="nav-link{% if page.url == '/external-cv' or page.url == '/external-cv/' %} is-active{% endif %}">Our People</a>
         <a href="{{ '/talks/' | relative_url }}" class="nav-link{% if page.url == '/talks/' %} is-active{% endif %}">Talks</a>
         <a href="{{ '/blog/' | relative_url }}" class="nav-link{% if page.url == '/blog/' or page.layout == 'post' %} is-active{% endif %}">Blog</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light or dark mode" title="Toggle light or dark mode">
+          <span class="theme-icon-sun" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon-moon" aria-hidden="true">&#9790;</span>
+        </button>
         <a href="{{ '/#contact' | relative_url }}" class="btn btn-primary btn-sm nav-cta">Get in touch</a>
       </nav>
 
@@ -85,9 +98,9 @@
           <img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Solom" class="footer-logo" />
         </a>
         <p class="footer-tagline">
-          Microsoft Azure and cloud platform consulting based in Trondheim, Norway. Available on-site and remotely.
+          Cloud Native and platform engineering consulting based in Trondheim, Norway. Available on-site and remotely.
         </p>
-        <p class="footer-meta">Microsoft Partner &middot; Founded 2021</p>
+        <p class="footer-meta">Cloud Native Consulting &middot; Founded 2021</p>
       </div>
 
       <div class="footer-col">

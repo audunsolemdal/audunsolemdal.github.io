@@ -2,34 +2,75 @@
 - name: Riksantikvaren
   url: https://riksantikvaren.no/
   logo: /assets/img/riksantikvaren.svg
+  sector: Public Sector
   period: "May 2025 – Present"
   status: Active
-  description: Part-time cloud consulting through a contract with the Norwegian Environment Agency.
+  description: Part-time cloud consulting via contract from the Norwegian Environment Agency.
+  scope:
+    - Azure landing zone guidance and platform standardization
+    - Identity, governance, and security alignment across public-sector workloads
+  tags:
+    - Azure
+    - Governance
+    - Security
 
 - name: Artsdatabanken
   url: https://artsdatabanken.no/
   logo: /assets/img/adb.png
+  sector: Public Sector
   period: "May 2023 – Present"
   status: Active
-  description: Part-time cloud consulting through a contract with the Norwegian Environment Agency.
+  description: Part-time cloud consulting via contract from the Norwegian Environment Agency.
+  scope:
+    - Cloud platform advisory, IaC modernization, and operational resilience
+    - Hands-on collaboration with internal engineering teams on Azure architecture
+  tags:
+    - Azure
+    - Infrastructure as Code
+    - Advisory
 
 - name: Miljødirektoratet
   url: https://miljodirektoratet.no
   logo: /assets/img/mdir.png
+  sector: Public Sector
   period: "June 2022 – Present"
   status: "Active · Full-time"
-  description: Full-time cloud consultant on the CCoE / cloud platform team at the Norwegian Environment Agency.
+  description: Full-time Cloud Consultant on the CCoE / Cloud Platform team at the Norwegian Environment Agency.
+  scope:
+    - Core member of the Cloud Center of Excellence (CCoE) & shared Azure platform team
+    - Standardized IaC, least-privilege RBAC, Entra security, and AKS platform engineering
+  tags:
+    - CCoE
+    - Azure CAF
+    - AKS
+    - Entra ID
 
 - name: Helsedirektoratet
   url: https://helsedirektoratet.no/
   logo: /assets/img/hdir.png
+  sector: Public Sector · Health
   period: "September 2021 – June 2022"
   status: Full-time
-  description: Full-time DevOps and cloud consulting supporting Norwegian health registries and cloud infrastructure.
+  description: Full-time DevOps & Cloud consulting supporting Norwegian health registries and cloud infrastructure.
+  scope:
+    - High-trust cloud infrastructure and CI/CD automation for national health registries
+    - Security-focused delivery pipelines and platform operations
+  tags:
+    - Azure
+    - CI/CD
+    - High-Trust Security
 
 - name: Elekt
   url: https://elekt.com/
   logo: /assets/img/elekt.png
+  sector: Private Sector
   period: "April 2021 – December 2022"
   status: Part-time
-  description: Part-time Azure and DevOps consulting for cloud-native delivery and infrastructure.
+  description: Part-time Azure & DevOps consulting for cloud-native delivery and infrastructure.
+  scope:
+    - Cloud-native Azure architecture and automated deployment pipelines
+    - Pragmatic infrastructure setup built for fast product iteration
+  tags:
+    - Azure
+    - Cloud Native
+    - CI/CD

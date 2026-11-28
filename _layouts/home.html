@@ -5,10 +5,11 @@ full_bleed: true
 ---
 {% assign p = site.data.profile %}
 
-<section class="hero">
+<section class="hero hero-blueprint">
+  <div class="hero-blueprint-bg" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div>
-      <p class="eyebrow">{{ page.hero_eyebrow | default: "Trondheim, Norway · Microsoft Partner" }}</p>
+      <p class="eyebrow">{{ page.hero_eyebrow | default: "Trondheim, Norway · Cloud Native Consulting" }}</p>
       <h1 class="hero-title">{{ page.hero_title_before }}<em>{{ page.hero_title_italic }}</em>{{ page.hero_title_after }}</h1>
       <div class="hero-copy">
         {{ content }}
@@ -21,19 +22,24 @@ full_bleed: true
     </div>
 
     <aside class="hero-panel" aria-label="Solom at a glance">
-      <p class="hero-panel-title">At a glance</p>
+      <div class="hero-panel-head">
+        <p class="hero-panel-title">At a glance</p>
+        {% if p.availability_badge %}
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Available</span>
+        {% endif %}
+      </div>
       <ul class="fact-list">
         <li>
           <span class="fact-label">Founded</span>
           <span class="fact-value">{{ p.founded }} &middot; Trondheim</span>
         </li>
         <li>
-          <span class="fact-label">Azure Experience</span>
-          <span class="fact-value">Since {{ p.azure_since }}</span>
+          <span class="fact-label">Cloud Experience</span>
+          <span class="fact-value">Since {{ p.cloud_since }}</span>
         </li>
         <li>
-          <span class="fact-label">Partner Status</span>
-          <span class="fact-value">Microsoft Partner &amp; CSP</span>
+          <span class="fact-label">Core Focus</span>
+          <span class="fact-value">Cloud Native, IaC &amp; AI</span>
         </li>
         <li>
           <span class="fact-label">Delivery</span>
@@ -44,6 +50,9 @@ full_bleed: true
           <span class="fact-value">Public &amp; Private Sector</span>
         </li>
       </ul>
+      {% if p.availability_badge %}
+      <p class="panel-availability-note">{{ p.availability_badge }}</p>
+      {% endif %}
     </aside>
   </div>
 </section>
@@ -66,18 +75,21 @@ full_bleed: true
     <div class="section-header">
       <div>
         <p class="eyebrow">What we do</p>
-        <h2 class="section-heading">End-to-end Azure &amp; platform expertise</h2>
+        <h2 class="section-heading">End-to-end Cloud Native &amp; platform expertise</h2>
         <p class="section-lead">
-          From establishing an MVP cloud foundation with standardized Infrastructure as Code to embedded architecture, security, and managed cloud operations.
+          From establishing an MVP cloud foundation with standardized Infrastructure as Code to practical AI adoption, Kubernetes platform engineering, and security.
         </p>
       </div>
       <a href="{{ '/about/' | relative_url }}" class="btn btn-secondary">All services &rarr;</a>
     </div>
 
     <div class="card-grid-2">
-      {% for svc in site.data.services %}
-      <article class="service-card{% if forloop.last and forloop.index == 5 %} service-card-wide{% endif %}">
-        <span class="badge {% if forloop.index == 1 or forloop.index == 2 or forloop.index == 5 %}badge-amber{% endif %}">{{ svc.number }} &middot; {{ svc.label }}</span>
+      {% for svc in site.data.services limit:4 %}
+      <article class="service-card">
+        <div class="service-card-top">
+          <span class="badge {% if forloop.index == 1 or forloop.index == 2 %}badge-amber{% endif %}">{{ svc.number }} &middot; {{ svc.label }}</span>
+          {% if svc.engagement %}<span class="service-engagement">{{ svc.engagement }}</span>{% endif %}
+        </div>
         <h3>{{ svc.title }}</h3>
         <p>{{ svc.summary }}</p>
         {% if svc.highlights %}
@@ -87,9 +99,38 @@ full_bleed: true
           {% endfor %}
         </ul>
         {% endif %}
+        <div class="service-card-footer">
+          <a href="{{ '/about/#' | append: svc.id | relative_url }}" class="service-link">Deliverables &amp; scope &rarr;</a>
+        </div>
       </article>
       {% endfor %}
     </div>
+
+    {% assign workshop_svc = site.data.services[4] %}
+    {% if workshop_svc %}
+    <article class="ai-spotlight">
+      <div class="ai-spotlight-main">
+        <div class="service-card-top">
+          <span class="badge badge-amber">{{ workshop_svc.number }} &middot; {{ workshop_svc.label }}</span>
+          {% if workshop_svc.engagement %}<span class="service-engagement ai-engagement">{{ workshop_svc.engagement }}</span>{% endif %}
+        </div>
+        <h3>{{ workshop_svc.title }}</h3>
+        <p>{{ workshop_svc.summary }}</p>
+        <div class="hero-actions" style="margin-top: 1.35rem;">
+          <a href="{{ '/about/#' | append: workshop_svc.id | relative_url }}" class="btn btn-primary btn-sm">Deliverables &amp; scope &rarr;</a>
+          <a href="#contact" class="btn btn-ghost btn-sm">Request a workshop</a>
+        </div>
+      </div>
+      <div class="ai-spotlight-points">
+        <p class="ai-points-title">What we can cover</p>
+        <ul class="service-list">
+          {% for item in workshop_svc.highlights %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </article>
+    {% endif %}
   </div>
 </section>
 
@@ -97,16 +138,16 @@ full_bleed: true
   <div class="container editorial-split">
     <div>
       <p class="eyebrow">Why Solom</p>
-      <h2 class="section-heading">Specialized depth, paired with a broad engineering perspective</h2>
+      <h2 class="section-heading">Specialized depth, paired with a broad engineering perspective.</h2>
       <p class="section-lead">
-        We work directly with your teams to deliver secure, maintainable, and cost-efficient Azure solutions — without layers of overhead.
+        We work directly with your teams to deliver secure, maintainable, and cost-efficient Cloud Native solutions — without layers of overhead.
       </p>
 
       <div class="people-callout">
         <p>
-          <strong>Our people:</strong> Explore our team's background, 5&times; Microsoft Azure certifications, and client project history.
+          <strong>Our people:</strong> Explore our consultants' background, cloud certifications, and client project history.
         </p>
-        <a href="{{ '/external-cv' | relative_url }}" class="btn btn-secondary btn-sm">View our people &rarr;</a>
+        <a href="{{ '/external-cv' | relative_url }}" class="btn btn-secondary btn-sm">View Our People &rarr;</a>
       </div>
     </div>
 
@@ -115,7 +156,7 @@ full_bleed: true
         <span class="principle-num">01 / OWNERSHIP</span>
         <h3>Your platform code stays your IP</h3>
         <p>
-          Every environment we build is codified with standardized Infrastructure as Code and automated pipelines, giving your organization complete control with zero vendor lock-in.
+          Every environment we build is codified with standardized Infrastructure as Code and automated pipelines so your organization retains complete control and zero vendor lock-in.
         </p>
       </div>
 
@@ -131,7 +172,7 @@ full_bleed: true
         <span class="principle-num">03 / VELOCITY</span>
         <h3>Reach your business goals faster</h3>
         <p>
-          Combining deep Microsoft Azure expertise with modern platform engineering helps teams go from architecture to production reliably and cost-effectively.
+          Combining deep Cloud Native expertise with modern platform engineering and practical AI helps teams go from architecture to production reliably and cost-effectively.
         </p>
       </div>
     </div>
@@ -142,12 +183,45 @@ full_bleed: true
   <div class="container">
     <div class="section-header">
       <div>
-        <p class="eyebrow">Community &amp; Insights</p>
-        <h2 class="section-heading">Talks &amp; technical writing</h2>
+        <p class="eyebrow">How we engage</p>
+        <h2 class="section-heading">From first conversation to production platform</h2>
+        <p class="section-lead">
+          Clear scope, pragmatic execution, and full knowledge transfer — whether you need a focused architecture review, a workshop, or an embedded platform engineer.
+        </p>
+      </div>
+      <a href="#contact" class="btn btn-primary btn-sm">Start a conversation &rarr;</a>
+    </div>
+
+    <div class="process-grid">
+      <div class="process-step">
+        <span class="process-num">STEP 01</span>
+        <h3>Discovery &amp; Architecture</h3>
+        <p>We map your business goals, security posture, and existing cloud footprint to define a practical target architecture and roadmap.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-num">STEP 02</span>
+        <h3>Build in Standardized IaC</h3>
+        <p>We implement Cloud Native foundations, Kubernetes, identity guardrails, or practical AI workflows in clean Infrastructure as Code and CI/CD pipelines.</p>
+      </div>
+      <div class="process-step">
+        <span class="process-num">STEP 03</span>
+        <h3>Handover &amp; Enablement</h3>
+        <p>Your team takes full ownership of the codebase with clear documentation, runbooks, and tailored workshops so you can operate independently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Speaking &amp; Enablement</p>
+        <h2 class="section-heading">Talks, workshops &amp; technical insights</h2>
       </div>
       <div class="hero-actions">
         <a href="{{ '/talks/' | relative_url }}" class="btn btn-secondary btn-sm">All talks</a>
-        <a href="{{ '/blog/' | relative_url }}" class="btn btn-ghost btn-sm">All articles</a>
+        <a href="{{ '/blog/' | relative_url }}" class="btn btn-ghost btn-sm">Technical blog</a>
       </div>
     </div>
 
@@ -158,22 +232,21 @@ full_bleed: true
         <h3>{{ talk.title }}</h3>
         <p>{{ talk.description }}</p>
         <div class="talk-actions" style="margin-top: auto;">
-          <a href="{{ talk.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Watch &#8599;</a>
+          <a href="{{ '/talks/' | relative_url }}" class="btn btn-secondary btn-sm">Watch talk &rarr;</a>
           <a href="{{ talk.slides_url | relative_url }}" class="btn btn-ghost btn-sm">Slides PDF</a>
         </div>
       </article>
       {% endfor %}
 
-      {% for post in site.posts limit:1 %}
-      <article class="service-card">
-        <span class="badge">Latest Blog Post</span>
-        <h3><a href="{{ post.url | relative_url }}" style="text-decoration:none;color:inherit;">{{ post.title }}</a></h3>
-        <p>{{ post.date | date: "%B %-d, %Y" }}</p>
+      <article class="service-card workshop-cta-card">
+        <span class="badge badge-amber">Tailored Enablement</span>
+        <h3>Book a Cloud Native or AI workshop for your team</h3>
+        <p>Half-day or full-day hands-on sessions on Cloud Native architecture, Kubernetes, cloud security, Platform Engineering, or practical AI workflows.</p>
         <div class="talk-actions" style="margin-top: auto;">
-          <a href="{{ post.url | relative_url }}" class="btn btn-secondary btn-sm">Read article &rarr;</a>
+          <a href="#contact" class="btn btn-primary btn-sm">Request a workshop &rarr;</a>
+          <a href="{{ '/about/#workshops' | relative_url }}" class="btn btn-ghost btn-sm">Learn more</a>
         </div>
       </article>
-      {% endfor %}
     </div>
   </div>
 </section>
@@ -183,10 +256,14 @@ full_bleed: true
     <div class="contact-panel">
       <div>
         <p class="eyebrow">Get in touch</p>
-        <h2 class="section-heading">Planning a cloud platform or need Azure expertise?</h2>
+        <h2 class="section-heading">Planning a cloud platform or need Cloud Native expertise?</h2>
         <p>
-          Curious to learn more about what we can offer? Reach out to discuss upcoming projects, cloud platform architecture, advisory services, or workshops — on-site in Trondheim or remotely.
+          Curious to learn more about what we can offer? Reach out to discuss upcoming projects, Cloud Native architecture, advisory, or workshops — on-site in Trondheim or remotely.
         </p>
+        <div class="contact-quick-actions">
+          <a href="mailto:{{ p.company_email }}" class="btn btn-primary btn-sm">Email {{ p.company_email }}</a>
+          <button type="button" class="btn btn-secondary btn-sm" data-copy-email="{{ p.company_email }}">Copy email</button>
+        </div>
       </div>
       <ul class="contact-details">
         <li>
@@ -199,7 +276,7 @@ full_bleed: true
         </li>
         <li>
           <span class="contact-k">Location</span>
-          <span class="contact-v">{{ p.location }} &middot; Available remotely</span>
+          <span class="contact-v">{{ p.location }} &middot; Available Remotely</span>
         </li>
       </ul>
     </div>

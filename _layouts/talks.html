@@ -13,8 +13,32 @@ full_bleed: true
 
     <div class="talks-grid">
       {% for talk in site.data.talks %}
-      <article class="talk-card">
-        <div>
+      <article class="talk-card talk-card-media">
+        {% if talk.youtube_id %}
+        {% if talk.thumbnail %}
+          {% if talk.thumbnail contains '://' %}
+            {% assign thumb_url = talk.thumbnail %}
+          {% else %}
+            {% assign thumb_url = talk.thumbnail | relative_url %}
+          {% endif %}
+        {% else %}
+          {% assign thumb_url = 'https://i.ytimg.com/vi/' | append: talk.youtube_id | append: '/maxresdefault.jpg' %}
+        {% endif %}
+        <div class="video-facade" data-youtube-id="{{ talk.youtube_id }}" data-title="{{ talk.title | escape }}"{% if talk.video_start %} data-start="{{ talk.video_start }}"{% endif %}>
+          <img
+            src="{{ thumb_url }}"
+            alt="Video preview: {{ talk.title }}"
+            style="object-position: {{ talk.thumbnail_position | default: 'center center' }};"
+            loading="lazy"
+            onerror="if (!this.dataset.fallback) { this.dataset.fallback = '1'; this.src = 'https://i.ytimg.com/vi/{{ talk.youtube_id }}/hqdefault.jpg'; }"
+          />
+          <button type="button" class="video-play-btn" aria-label="Play {{ talk.title }}">
+            <span class="play-triangle" aria-hidden="true"></span>
+            <span>Play video</span>
+          </button>
+        </div>
+        {% endif %}
+        <div class="talk-card-body">
           <div class="talk-meta">
             <span class="badge badge-amber">{{ talk.event }}</span>
             <span class="badge">{{ talk.language }}</span>
@@ -22,9 +46,16 @@ full_bleed: true
           </div>
           <h3>{{ talk.title }}</h3>
           <p class="talk-speaker">{{ talk.description }} &mdash; {{ talk.speaker }}</p>
+          {% if talk.takeaways %}
+          <ul class="service-list" style="margin-top: 0.9rem;">
+            {% for point in talk.takeaways %}
+            <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
         </div>
-        <div class="talk-actions">
-          <a href="{{ talk.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Watch presentation &#8599;</a>
+        <div class="talk-actions talk-card-foot">
+          <a href="{{ talk.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open on YouTube &#8599;</a>
           <a href="{{ talk.slides_url | relative_url }}" class="btn btn-secondary btn-sm">Download slides (PDF)</a>
         </div>
       </article>

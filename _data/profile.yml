@@ -3,12 +3,12 @@ name: Audun Solemdal
 role: Founder & Principal Cloud Platform Consultant
 location: Trondheim, Norway
 availability: On-site in Trondheim or remotely
-partner_status: Microsoft Partner since 2022
+availability_badge: "Open for advisory, workshops & upcoming engagements"
 founded: "2021"
-azure_since: "2018"
+cloud_since: "2018"
 education: BSc in IT Operations, NTNU
 languages: Norwegian (Native), English (Fluent)
-focus: Azure, AKS, IaC, Entra ID Security
+focus: Cloud Native, Kubernetes, IaC, AI & Security
 email: audun@solom.no
 company_email: post@solom.no
 linkedin: https://www.linkedin.com/in/audun-solemdal/
@@ -16,7 +16,7 @@ github: https://github.com/audunsolemdal
 cv_url: https://cv.solom.no
 cv_path: /online-cv
 cv_projects_path: /online-cv#projects
-summary: "Cloud platform engineering consultant specializing in Microsoft Azure, Kubernetes (AKS), Infrastructure as Code, CI/CD, and enterprise cloud and identity security."
+summary: "Cloud Native platform engineering consultant specializing in Kubernetes, Infrastructure as Code, CI/CD, practical AI workflows, and enterprise cloud & identity security."
 certifications:
   - Azure Solutions Architect Expert
   - Azure DevOps Engineer Expert
