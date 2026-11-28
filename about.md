@@ -45,6 +45,14 @@ If you prefer not to hold day-to-day operational responsibility for your cloud p
 
 This can also be extended with licensing and cost optimization agreements for your cloud environment.
 
+### Artificial Intelligence
+
+Getting real value out of AI requires more than turning on a tool — it takes clear use cases, clean data access, and proper security governance. We help organizations bridge the gap between AI potential and day-to-day business value:
+
+- **Use-Case Discovery & ROI** — Identifying where AI genuinely saves time, improves quality, or accelerates delivery.
+- **Secure Azure AI Foundations** — Deploying Microsoft Azure AI services within your existing landing zone, identity, and private networking guardrails.
+- **Workflow & Developer Enablement** — Helping engineering and operations teams adopt AI safely in daily work without compromising security or compliance.
+
 ---
 
 Curious to learn more? Explore [our clients](/clients/), meet [our people](/external-cv), or reach out at [post@solom.no](mailto:post@solom.no).

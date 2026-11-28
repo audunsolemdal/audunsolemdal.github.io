@@ -76,8 +76,8 @@ full_bleed: true
 
     <div class="card-grid-2">
       {% for svc in site.data.services %}
-      <article class="service-card">
-        <span class="badge {% if forloop.index == 1 or forloop.index == 2 %}badge-amber{% endif %}">{{ svc.number }} &middot; {{ svc.label }}</span>
+      <article class="service-card{% if forloop.last and forloop.index == 5 %} service-card-wide{% endif %}">
+        <span class="badge {% if forloop.index == 1 or forloop.index == 2 or forloop.index == 5 %}badge-amber{% endif %}">{{ svc.number }} &middot; {{ svc.label }}</span>
         <h3>{{ svc.title }}</h3>
         <p>{{ svc.summary }}</p>
         {% if svc.highlights %}

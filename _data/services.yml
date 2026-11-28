@@ -51,3 +51,16 @@
     - Workshops
     - Managed Azure
     - CSP Licensing
+
+- number: "05"
+  label: Artificial Intelligence
+  title: Getting Real Business Value from AI
+  summary: "Move beyond AI hype to measurable business outcomes. We help organizations adopt Microsoft Azure AI and modern agentic workflows securely, pragmatically, and integrated with your existing cloud platform and data."
+  highlights:
+    - Practical AI use-case discovery focused on measurable ROI
+    - Secure Azure AI & Microsoft Foundry foundations with enterprise governance
+    - Integrating AI into developer, DevOps, and internal business workflows
+  tags:
+    - Azure AI
+    - AI Strategy
+    - Governance & Security
