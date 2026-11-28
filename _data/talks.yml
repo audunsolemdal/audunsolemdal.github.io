@@ -1,0 +1,18 @@
+# Add or update talks and presentations here — rendered on /talks/ and the homepage
+- title: How to impress your Security team in the cloud
+  event: TDC 2024
+  language: Norwegian
+  topic: Cloud Security
+  speaker: Audun Solemdal
+  description: Practical Azure security patterns presented at Trondheim Developer Conference 2024.
+  video_url: https://www.youtube.com/watch?v=-hTnuXZPuko
+  slides_url: /assets/talks/tdc2024.pdf
+
+- title: Reducing risk for your Azure resources
+  event: Technical Talk
+  language: English
+  topic: Azure Governance
+  speaker: Audun Solemdal
+  description: Actionable controls, role assignment hygiene, and governance patterns for lowering risk across Azure environments.
+  video_url: https://www.youtube.com/watch?v=Ts2DtL2SPHg
+  slides_url: /assets/talks/reducing-azure-risk.pdf

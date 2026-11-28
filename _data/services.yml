@@ -1,0 +1,53 @@
+# Core consulting services — rendered on the homepage (full details live in about.md)
+- number: "01"
+  label: Platform
+  title: MVP Cloud Platforms & Infrastructure as Code
+  summary: "Greenfield Azure foundations and optimization of existing environments based on Microsoft's Cloud Adoption Framework — delivered as standardized Infrastructure as Code that remains your IP."
+  highlights:
+    - High-level Cloud Adoption Framework (CAF) architecture
+    - Secure, scalable Infrastructure as Code & CI/CD pipelines
+    - Operational documentation and handover training
+  tags:
+    - Azure CAF
+    - Infrastructure as Code
+    - CI/CD
+
+- number: "02"
+  label: Security & Identity
+  title: Azure & Identity Security at Scale
+  summary: "Hardened enterprise cloud security built for high-trust public and private sector workloads."
+  highlights:
+    - Microsoft Entra, PIM & Conditional Access
+    - Private networking & least-privilege RBAC
+    - Azure Policy & compliant IaC guardrails
+  tags:
+    - Entra ID
+    - Zero Trust
+    - Azure Policy
+
+- number: "03"
+  label: Cloud Native & DevOps
+  title: Kubernetes, Containers & Enterprise Git
+  summary: "Hands-on architecture and implementation for Kubernetes (AKS), container workloads, and enterprise version control & CI/CD across GitHub, Azure DevOps, and GitLab."
+  highlights:
+    - Azure Kubernetes Service (AKS) & Cloud Native platforms
+    - Enterprise GitHub, Azure DevOps & GitLab governance
+    - Automated CI/CD pipelines at scale
+  tags:
+    - Kubernetes / AKS
+    - GitHub
+    - Azure DevOps
+    - GitLab
+
+- number: "04"
+  label: Enablement & CSP
+  title: Training, Workshops & Managed CSP
+  summary: "Tailored workshops and presentations to upskill your engineering teams — plus managed Azure operations, licensing, and cost optimization as a Cloud Service Provider."
+  highlights:
+    - Custom Azure, security & DevOps workshops
+    - Managed cloud platform operations
+    - Licensing & cost optimization agreements
+  tags:
+    - Workshops
+    - Managed Azure
+    - CSP Licensing

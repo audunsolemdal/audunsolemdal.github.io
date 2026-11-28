@@ -1,0 +1,207 @@
+---
+layout: main
+hide_header: true
+full_bleed: true
+---
+{% assign p = site.data.profile %}
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">{{ page.hero_eyebrow | default: "Trondheim, Norway · Microsoft Partner" }}</p>
+      <h1 class="hero-title">{{ page.hero_title_before }}<em>{{ page.hero_title_italic }}</em>{{ page.hero_title_after }}</h1>
+      <div class="hero-copy">
+        {{ content }}
+      </div>
+      <div class="hero-actions">
+        <a href="{{ '/about/' | relative_url }}" class="btn btn-primary">Explore our services</a>
+        <a href="{{ '/external-cv' | relative_url }}" class="btn btn-secondary">Meet our principal consultant</a>
+        <a href="#contact" class="btn btn-ghost">Contact us</a>
+      </div>
+    </div>
+
+    <aside class="hero-panel" aria-label="Solom at a glance">
+      <p class="hero-panel-title">At a glance</p>
+      <ul class="fact-list">
+        <li>
+          <span class="fact-label">Founded</span>
+          <span class="fact-value">{{ p.founded }} &middot; Trondheim</span>
+        </li>
+        <li>
+          <span class="fact-label">Azure Experience</span>
+          <span class="fact-value">Since {{ p.azure_since }}</span>
+        </li>
+        <li>
+          <span class="fact-label">Partner Status</span>
+          <span class="fact-value">Microsoft Partner &amp; CSP</span>
+        </li>
+        <li>
+          <span class="fact-label">Delivery</span>
+          <span class="fact-value">On-site &amp; Remote</span>
+        </li>
+        <li>
+          <span class="fact-label">Clients</span>
+          <span class="fact-value">Public &amp; Private Sector</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="trust-strip" aria-label="Selected clients">
+  <div class="container">
+    <p class="trust-label">Trusted by Norwegian public agencies and private enterprises</p>
+    <div class="logo-strip">
+      {% for client in site.data.clients %}
+      <a class="logo-tile" href="{{ '/clients/' | relative_url }}" title="{{ client.name }}">
+        <img src="{{ client.logo | relative_url }}" alt="{{ client.name }}" />
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2 class="section-heading">End-to-end Azure &amp; platform expertise</h2>
+        <p class="section-lead">
+          From establishing an MVP cloud foundation with standardized Infrastructure as Code to embedded architecture, security, and managed cloud operations.
+        </p>
+      </div>
+      <a href="{{ '/about/' | relative_url }}" class="btn btn-secondary">All services &rarr;</a>
+    </div>
+
+    <div class="card-grid-2">
+      {% for svc in site.data.services %}
+      <article class="service-card">
+        <span class="badge {% if forloop.index == 1 or forloop.index == 2 %}badge-amber{% endif %}">{{ svc.number }} &middot; {{ svc.label }}</span>
+        <h3>{{ svc.title }}</h3>
+        <p>{{ svc.summary }}</p>
+        {% if svc.highlights %}
+        <ul class="service-list">
+          {% for item in svc.highlights %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tinted">
+  <div class="container editorial-split">
+    <div>
+      <p class="eyebrow">Why Solom</p>
+      <h2 class="section-heading">Specialized depth, paired with a broad engineering perspective.</h2>
+      <p class="section-lead">
+        We work directly with your teams to deliver secure, maintainable, and cost-efficient Azure solutions — without layers of overhead.
+      </p>
+
+      <div class="people-callout">
+        <p>
+          <strong>Meet the person behind Solom:</strong> Solom is founded and operated by <strong>{{ p.name }}</strong> — 5&times; Microsoft Certified Azure architect and platform consultant.
+        </p>
+        <a href="{{ '/external-cv' | relative_url }}" class="btn btn-secondary btn-sm">View Our People &amp; CV &rarr;</a>
+      </div>
+    </div>
+
+    <div class="principle-list">
+      <div class="principle-item">
+        <span class="principle-num">01 / OWNERSHIP</span>
+        <h3>Your platform code stays your IP</h3>
+        <p>
+          Every environment we build is codified with standardized Infrastructure as Code and automated pipelines so your organization retains complete control and zero vendor lock-in.
+        </p>
+      </div>
+
+      <div class="principle-item">
+        <span class="principle-num">02 / SECURITY BY DESIGN</span>
+        <h3>Built for high-trust public &amp; private workloads</h3>
+        <p>
+          Extensive experience supporting major Norwegian directorates and private companies means governance, identity security, least privilege, and private networking are built in from day one.
+        </p>
+      </div>
+
+      <div class="principle-item">
+        <span class="principle-num">03 / VELOCITY</span>
+        <h3>Reach your business goals faster</h3>
+        <p>
+          Combining deep Microsoft Azure expertise with practical DevOps and platform engineering helps teams go from architecture to production reliably and cost-effectively.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">Community &amp; Insights</p>
+        <h2 class="section-heading">Talks &amp; technical writing</h2>
+      </div>
+      <div class="hero-actions">
+        <a href="{{ '/talks/' | relative_url }}" class="btn btn-secondary btn-sm">All talks</a>
+        <a href="{{ '/blog/' | relative_url }}" class="btn btn-ghost btn-sm">All articles</a>
+      </div>
+    </div>
+
+    <div class="card-grid-3">
+      {% for talk in site.data.talks %}
+      <article class="service-card">
+        <span class="badge {% if forloop.first %}badge-amber{% endif %}">{{ talk.event }} &middot; {{ talk.language }}</span>
+        <h3>{{ talk.title }}</h3>
+        <p>{{ talk.description }}</p>
+        <div class="talk-actions" style="margin-top: auto;">
+          <a href="{{ talk.video_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Watch &#8599;</a>
+          <a href="{{ talk.slides_url | relative_url }}" class="btn btn-ghost btn-sm">Slides PDF</a>
+        </div>
+      </article>
+      {% endfor %}
+
+      {% for post in site.posts limit:1 %}
+      <article class="service-card">
+        <span class="badge">Latest Blog Post</span>
+        <h3><a href="{{ post.url | relative_url }}" style="text-decoration:none;color:inherit;">{{ post.title }}</a></h3>
+        <p>{{ post.date | date: "%B %-d, %Y" }}</p>
+        <div class="talk-actions" style="margin-top: auto;">
+          <a href="{{ post.url | relative_url }}" class="btn btn-secondary btn-sm">Read article &rarr;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact-panel">
+      <div>
+        <p class="eyebrow">Get in touch</p>
+        <h2 class="section-heading">Planning a cloud platform or need Azure expertise?</h2>
+        <p>
+          Curious to learn more about what we can offer? Reach out to discuss upcoming projects, cloud platform architecture, advisory, or workshops — on-site in Trondheim or remotely.
+        </p>
+      </div>
+      <ul class="contact-details">
+        <li>
+          <span class="contact-k">Email</span>
+          <span class="contact-v"><a href="mailto:{{ p.company_email }}">{{ p.company_email }}</a></span>
+        </li>
+        <li>
+          <span class="contact-k">LinkedIn</span>
+          <span class="contact-v"><a href="{{ p.linkedin }}" target="_blank" rel="noopener noreferrer">{{ p.name }} &#8599;</a></span>
+        </li>
+        <li>
+          <span class="contact-k">Location</span>
+          <span class="contact-v">{{ p.location }} &middot; Available Remotely</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
