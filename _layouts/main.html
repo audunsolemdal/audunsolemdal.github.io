@@ -45,10 +45,16 @@
         <a href="{{ '/#contact' | relative_url }}" class="btn btn-primary btn-sm nav-cta">Get in touch</a>
       </nav>
 
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
-        <span></span>
-        <span></span>
-      </button>
+      <div class="header-mobile-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light or dark mode" title="Toggle light or dark mode">
+          <span class="theme-icon-sun" aria-hidden="true">&#9788;</span>
+          <span class="theme-icon-moon" aria-hidden="true">&#9790;</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
 
     <div class="mobile-nav" id="mobile-nav" hidden>
