@@ -1,13 +1,43 @@
 (function () {
   // Mobile navigation toggle
+  var siteHeader = document.getElementById('site-header');
   var toggle = document.querySelector('.menu-toggle');
   var mobileNav = document.getElementById('mobile-nav');
   if (toggle && mobileNav) {
+    var closeMobileNav = function () {
+      toggle.setAttribute('aria-expanded', 'false');
+      mobileNav.hidden = true;
+    };
+
     toggle.addEventListener('click', function () {
       var expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
       mobileNav.hidden = expanded;
     });
+
+    mobileNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMobileNav);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !mobileNav.hidden) {
+        closeMobileNav();
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!mobileNav.hidden && siteHeader && !siteHeader.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    var desktopMq = window.matchMedia('(min-width: 761px)');
+    if (desktopMq && desktopMq.addEventListener) {
+      desktopMq.addEventListener('change', function (e) {
+        if (e.matches) closeMobileNav();
+      });
+    }
   }
 
   // Dark / Light theme toggle (defaults to dark)
